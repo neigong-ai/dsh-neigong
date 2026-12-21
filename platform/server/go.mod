@@ -10,8 +10,19 @@ require (
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/jimlambrt/gldap v0.1.14
 	github.com/tjfoc/gmsm v1.4.1
+	github.com/vibeinging/dsh-neigong/platform/extensions/official/odoo-erp-adapter v0.0.0
+	github.com/vibeinging/dsh-neigong/platform/extensions/official/redmine-adapter v0.0.0
+	github.com/vibeinging/dsh-neigong/platform/extensions/official/tapd-adapter v0.0.0
+	github.com/vibeinging/dsh-neigong/platform/extensions/sdk-go v0.0.0
 	golang.org/x/crypto v0.58.0
 	gopkg.in/yaml.v3 v3.0.1
+)
+
+replace (
+	github.com/vibeinging/dsh-neigong/platform/extensions/official/odoo-erp-adapter => ../extensions/official/odoo-erp-adapter
+	github.com/vibeinging/dsh-neigong/platform/extensions/official/redmine-adapter => ../extensions/official/redmine-adapter
+	github.com/vibeinging/dsh-neigong/platform/extensions/official/tapd-adapter => ../extensions/official/tapd-adapter
+	github.com/vibeinging/dsh-neigong/platform/extensions/sdk-go => ../extensions/sdk-go
 )
 
 require (

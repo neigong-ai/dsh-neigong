@@ -28,6 +28,7 @@ const PluginDetail = lazy(() => import("./pages/plugin-detail"));
 const AssetDetail = lazy(() => import("./pages/asset-detail"));
 const AssetEditor = lazy(() => import("./pages/asset-editor"));
 const Report = lazy(() => import("./pages/report"));
+const WebApp = lazy(() => import("./pages/web-app"));
 
 function Status({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
@@ -141,6 +142,16 @@ function AppRoutes() {
         element={
           <RequireAuth>
             <CredentialsPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="a/:slug"
+        element={
+          <RequireAuth>
+            <RequireConsoleAdmin>
+              <WebApp />
+            </RequireConsoleAdmin>
           </RequireAuth>
         }
       />

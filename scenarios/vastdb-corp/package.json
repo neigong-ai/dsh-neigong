@@ -1,0 +1,13 @@
+{
+  "name": "@dsh-neigong/scenario-vastdb-corp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "瀚海数据股份有限公司（VastDB Tech）— 国产数据库原厂全真企业 POC 套件（企微 + TAPD + 财务费控 + 协同老 OA + NeiGong-Data + NeiGong-HR + DSH-Neigong）",
+  "scripts": {
+    "up": "node cli.mjs up",
+    "status": "node cli.mjs status",
+    "down": "node cli.mjs down",
+    "verify": "node verify-poc.mjs"
+  }
+}

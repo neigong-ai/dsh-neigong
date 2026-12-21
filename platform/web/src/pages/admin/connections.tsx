@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
-import { Database, FileText, PackageOpen, Plus, Server, SlidersHorizontal, Sparkles } from "lucide-react";
+import { Bug, ClipboardList, Database, FileText, Landmark, PackageOpen, Plus, Server, SlidersHorizontal, Sparkles, Users } from "lucide-react";
 import { api, type HubAsset } from "../../lib/api";
 import { useApi } from "../../lib/use-api";
 import { useAuth } from "../../lib/auth";
@@ -11,10 +11,63 @@ import { LoadState } from "../../components/api-ui";
 import { ScopeDialog, useScopeOptions } from "../../components/scope-dialog";
 import { Badge, Button, Card, Notice, PageHeader, Empty, Toggle } from "../../components/ui";
 import { EeJwtKeysCard, PermissionLevelBadge } from "../../components/connection-identity";
-import { InstallExtensionButton } from "../../components/extension-install";
+import { BuiltinConnectorInstallButton, InstallExtensionButton } from "../../components/extension-install";
 import { openAdminAssistant } from "../../components/admin-assistant";
 
 const DEMO_CONN_READONLY_MSG = "当前为公开体验环境，暂不开放新增连接；3 分钟私有部署后即可接入任意企业内部系统。";
+
+const OFFICIAL_ENTERPRISE_CONNECTORS = [
+  {
+    key: "tapd",
+    kind: "builtin" as const,
+    servicePath: "/builtin-adapters/tapd",
+    match: (c: HubAsset) => c.spec.extension?.id === "official/tapd" || c.spec.extension?.id === "official/tapd-personal",
+    titleKey: "connections.builtinTapdTitle",
+    subtitleKey: "connections.builtinTapdSubtitle",
+    descKey: "connections.builtinTapdDesc",
+    icon: Bug,
+  },
+  {
+    key: "odoo-erp",
+    kind: "builtin" as const,
+    servicePath: "/builtin-adapters/odoo-erp",
+    match: (c: HubAsset) => c.spec.extension?.id === "official/odoo-erp",
+    titleKey: "connections.builtinOdooTitle",
+    subtitleKey: "connections.builtinOdooSubtitle",
+    descKey: "connections.builtinOdooDesc",
+    icon: Landmark,
+  },
+  {
+    key: "redmine",
+    kind: "builtin" as const,
+    servicePath: "/builtin-adapters/redmine",
+    match: (c: HubAsset) => c.spec.extension?.id === "official/redmine" || c.spec.extension?.id === "official/redmine-personal",
+    titleKey: "connections.builtinRedmineTitle",
+    subtitleKey: "connections.builtinRedmineSubtitle",
+    descKey: "connections.builtinRedmineDesc",
+    icon: ClipboardList,
+  },
+  {
+    key: "neigong-data",
+    kind: "preset" as const,
+    preset: "neigong-data",
+    match: (c: HubAsset) => c.slug === "neigong-data" || c.slug === "bi-data" || c.spec.user_auth?.audience === "neigong-data",
+    titleKey: "connections.builtinDataTitle",
+    subtitleKey: "connections.builtinDataSubtitle",
+    descKey: "connections.builtinDataDesc",
+    icon: Database,
+  },
+  {
+    key: "neigong-hr",
+    kind: "preset" as const,
+    preset: "neigong-hr",
+    match: (c: HubAsset) => c.slug === "neigong-hr" || c.slug === "hr-system" || c.spec.user_auth?.audience === "neigong-hr",
+    titleKey: "connections.builtinHrTitle",
+    subtitleKey: "connections.builtinHrSubtitle",
+    descKey: "connections.builtinHrDesc",
+    icon: Users,
+  },
+] as const;
 
 const DESKTOP_DOC_PROVIDERS = [
   { slug: "feishu-docs", titleKey: "editor.feishuDocs", descKey: "connections.docFeishuDesc" },
@@ -114,6 +167,91 @@ export default function AdminConnections() {
           {t("asset.howConnection", { server: info.data.server_name, slug: "<…>" })}
         </p>
       )}
+      <section className="mb-6">
+        <div className="mb-3">
+          <h2 className="text-[15px] font-semibold text-neutral-900">{t("connections.builtinCatalogTitle")}</h2>
+          <p className="mt-0.5 text-sm text-neutral-500">{t("connections.builtinCatalogDesc")}</p>
+        </div>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {OFFICIAL_ENTERPRISE_CONNECTORS.map((item) => {
+            const Icon = item.icon;
+            const existing = systemConns.find((c) => item.match(c));
+            const active = existing?.status === "active";
+            return (
+              <Card key={item.key} className="flex flex-col justify-between p-5">
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                        <Icon size={17} />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="truncate font-semibold text-neutral-900">{t(item.titleKey)}</div>
+                        <div className="truncate text-xs text-neutral-500">{t(item.subtitleKey)}</div>
+                      </div>
+                    </div>
+                    <Badge tone={item.kind === "builtin" ? "brand" : "slate"}>
+                      {item.kind === "builtin" ? t("connections.builtinBadgeInProcess") : t("connections.builtinBadgeMcp")}
+                    </Badge>
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-neutral-600">{t(item.descKey)}</p>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-100 pt-3">
+                  <div className="flex min-w-0 items-center gap-1.5 text-xs">
+                    {active ? (
+                      <Badge tone="green">{t("connections.builtinConnected")}</Badge>
+                    ) : existing ? (
+                      <Badge tone="red">{t("hub.unpublishedBadge")}</Badge>
+                    ) : (
+                      <Badge tone="slate">{t("connections.builtinNotConnected")}</Badge>
+                    )}
+                    {existing && <span className="truncate font-mono text-[11px] text-neutral-500">{existing.slug}</span>}
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {existing && (
+                      <Link
+                        to={assetPath(existing.id)}
+                        className="rounded px-2 py-1 text-xs font-medium text-brand-700 hover:bg-brand-50"
+                      >
+                        {t("connections.builtinManageBtn")}
+                      </Link>
+                    )}
+                    {item.kind === "builtin" ? (
+                      isDemo ? (
+                        <Button variant={existing ? "secondary" : "primary"} size="sm" onClick={showDemoReadOnly}>
+                          {existing ? t("connections.builtinConfigureBtn") : t("connections.builtinInstallBtn")}
+                        </Button>
+                      ) : (
+                        <BuiltinConnectorInstallButton
+                          servicePath={item.servicePath}
+                          label={existing ? t("connections.builtinConfigureBtn") : t("connections.builtinInstallBtn")}
+                          variant={existing ? "secondary" : "primary"}
+                          size="sm"
+                          disabled={!canManage}
+                          onInstalled={() => void hub.reload()}
+                        />
+                      )
+                    ) : (
+                      <Button
+                        variant={existing ? "secondary" : "primary"}
+                        size="sm"
+                        disabled={!canManage && !isDemo}
+                        onClick={() =>
+                          isDemo
+                            ? showDemoReadOnly()
+                            : navigate(existing ? assetPath(existing.id) : `/assets/new?kind=connection&preset=${item.preset}`)
+                        }
+                      >
+                        {existing ? t("connections.builtinManageBtn") : t("connections.builtinInstallBtn")}
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
       <Card className="mb-6 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>

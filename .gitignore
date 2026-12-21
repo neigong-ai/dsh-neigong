@@ -71,6 +71,7 @@ CLAUDE.local.md
 *.tar.zst
 *.tgz
 !/platform/server/internal/registry/official_legacy_probe.tgz
+!/platform/server/internal/registry/official_data_app.tgz
 *.zip
 *.7z
 *.dmg
@@ -83,6 +84,7 @@ ignore/
 # 内部调研笔记与宣传片制作工程（仅留本地，不推公开仓库）。
 /docs/analysis/
 /website/promo-video/
+/scenarios/**/.runtime/
 
 # 系统与编辑器本地文件。
 .DS_Store

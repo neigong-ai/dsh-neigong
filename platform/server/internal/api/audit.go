@@ -290,7 +290,11 @@ var adminRouteAuditActions = map[string]string{
 	"POST /api/admin/im/channels/{id}/test":                        "im.channel.test",
 	"POST /api/admin/im/channels/{id}/reconnect":                   "im.channel.reconnect",
 	"POST /api/admin/im/bindings":                                  "im.bind.create",
+	"POST /api/admin/im/bindings/align":                            "im.bind.align",
 	"DELETE /api/admin/im/bindings/{id}":                           "im.bind.delete",
+	"PUT /api/admin/auth/wecom":                                    "wecom.config.update",
+	"POST /api/admin/auth/wecom/test":                              "wecom.config.test",
+	"POST /api/admin/auth/wecom/sync":                              "wecom.directory.sync",
 }
 
 func isAuditedAdminMutation(pattern string) bool {

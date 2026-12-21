@@ -166,6 +166,41 @@ func (s *Store) FindUserByExternalIdentity(ctx context.Context, provider, issuer
 		WHERE ui.provider = $1 AND ui.issuer = $2 AND ui.external_id = $3`, provider, issuer, externalID))
 }
 
+// FindUserByPlatformIdentity 按平台（wecom / feishu / dingtalk）跨 issuer 查找唯一绑定的内功台账号；
+// 若命中 0 人或超过 1 人均返回 ErrNotFound（Fail-Closed 防跨企业/重名串权）。
+func (s *Store) FindUserByPlatformIdentity(ctx context.Context, provider, externalID string) (*User, error) {
+	provider = strings.ToLower(strings.TrimSpace(provider))
+	externalID = strings.TrimSpace(externalID)
+	if provider == "" || externalID == "" {
+		return nil, ErrNotFound
+	}
+	rows, err := s.db.QueryContext(ctx, `
+		SELECT DISTINCT ui.user_id
+		FROM user_identities ui
+		WHERE ui.provider = $1
+		  AND (ui.external_id = $2 OR ($1 = 'wecom' AND LOWER(ui.external_id) = LOWER($2)))
+		LIMIT 2`, provider, externalID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var ids []int64
+	for rows.Next() {
+		var uid int64
+		if err := rows.Scan(&uid); err != nil {
+			return nil, err
+		}
+		ids = append(ids, uid)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	if len(ids) != 1 {
+		return nil, ErrNotFound
+	}
+	return s.GetUser(ctx, ids[0])
+}
+
 func (s *Store) UpsertUserIdentity(ctx context.Context, ident *UserIdentity) error {
 	ident.Provider = strings.ToLower(strings.TrimSpace(ident.Provider))
 	ident.Issuer = strings.TrimSpace(ident.Issuer)

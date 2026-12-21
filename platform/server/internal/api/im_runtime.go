@@ -403,6 +403,26 @@ func (s *Server) resolveIMUser(ctx context.Context, ch *store.IMChannel, msg im.
 		return nil, nil, err
 	}
 
+	// 统一复用多源外部身份表（user_identities: wecom / feishu / dingtalk），实现全员通讯录自动识别、零点击直连
+	if u, findErr := s.store.FindUserByPlatformIdentity(ctx, ch.Platform, msg.ExternalUserID); findErr == nil && u != nil {
+		if u.Disabled || u.AccountType != store.AccountHuman {
+			return nil, nil, errors.New("你的内功台账号已被禁用，请联系企业管理员。")
+		}
+		chID := ch.ID
+		extName := strings.TrimSpace(msg.ExternalName)
+		if extName == "" {
+			extName = u.DisplayName
+		}
+		_, _ = s.store.UpsertIMBinding(ctx, ch.Platform, &chID, msg.ExternalUserID, extName, u.ID, "auto")
+		acc, err := s.store.UserAccess(ctx, u.ID)
+		if err != nil {
+			return nil, nil, err
+		}
+		return u, acc, nil
+	} else if findErr != nil && !errors.Is(findErr, store.ErrNotFound) {
+		return nil, nil, findErr
+	}
+
 	// 飞书无缝复用已有 OIDC / 通讯录同步的 external_dn = "feishu:<open_id>"
 	if ch.Platform == store.IMPlatformFeishu {
 		if oidcCfg, err := s.loadOIDC(ctx); err == nil && oidcCfg.Preset == "feishu" {

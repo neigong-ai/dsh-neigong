@@ -305,6 +305,10 @@ func (s *Server) routes() []route {
 		prm("GET /api/admin/auth/feishu/sync", s.handleFeishuSyncStatus, rbac.SettingsManage),
 		prm("POST /api/admin/auth/feishu/sync", s.handleSyncFeishu, rbac.SettingsManage),
 		prm("GET /api/admin/auth/feishu/workspace-url", s.handleFeishuWorkspaceURL, rbac.SettingsManage),
+		prm("GET /api/admin/auth/wecom", s.handleGetWeComDirectory, rbac.SettingsManage),
+		prm("PUT /api/admin/auth/wecom", s.handlePutWeComDirectory, rbac.SettingsManage),
+		prm("POST /api/admin/auth/wecom/test", s.handleTestWeComDirectory, rbac.SettingsManage),
+		prm("POST /api/admin/auth/wecom/sync", s.handleSyncWeComDirectory, rbac.SettingsManage),
 
 		// 国内主流 IM 开箱即用长连接渠道（飞书 / 钉钉 Stream / 企业微信智能机器人）与员工自绑定
 		prm("GET /api/admin/im/channels", s.handleListIMChannels, rbac.SettingsManage),
@@ -315,6 +319,7 @@ func (s *Server) routes() []route {
 		prm("POST /api/admin/im/channels/{id}/reconnect", s.handleReconnectIMChannel, rbac.SettingsManage),
 		prm("GET /api/admin/im/bindings", s.handleListIMBindings, rbac.SettingsManage),
 		prm("POST /api/admin/im/bindings", s.handleCreateIMBinding, rbac.SettingsManage),
+		prm("POST /api/admin/im/bindings/align", s.handleAlignIMBindings, rbac.SettingsManage),
 		prm("DELETE /api/admin/im/bindings/{id}", s.handleDeleteIMBinding, rbac.SettingsManage),
 		{pattern: "GET /api/me/im/bind/{code}", h: s.handleGetIMBindCode, auth: authDeviceApproval},
 		{pattern: "POST /api/me/im/bind/{code}", h: s.handleConfirmIMBindCode, auth: authDeviceApproval},

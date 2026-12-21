@@ -62,14 +62,92 @@
   },
   "plugins": [
     {
+      "name": "@dsh-neigong/data-app",
+      "title": {
+        "zh": "内功台智能问数台（NeiGong-Data）",
+        "en": "DSH Neigong Data Studio (NeiGong-Data)"
+      },
+      "description": {
+        "zh": "内功台官方 L1 严选数据与知识原生应用：纯标准 MCP 驱动，零硬编码地址与密钥，自动发现经企业连接接入的独立 NeiGong-Data 服务，原生融合对话内交互图表（柱/折/饼/明细表）、ee_jwt 行级安全（RLS）可视化徽章、脱敏护栏、原地只读 SQL 核验、反馈调优飞轮、数据地图与制度溯源工作台。",
+        "en": "Official L1 DSH Neigong Data & Knowledge native app: 100% standard MCP-driven with zero hardcoded URLs or secrets, auto-discovering standalone NeiGong-Data services connected via enterprise MCP gateways with inline interactive charts, ee_jwt row-level security (RLS) badges, masking guards, verifiable read-only SQL, feedback-to-semantics loop, data atlas, and policy citations."
+      },
+      "author": "DSH Neigong",
+      "homepage": "https://github.com/neigong-ai/dsh-neigong/tree/main/platform/extensions/official/data-app",
+      "repository": {
+        "url": "https://github.com/neigong-ai/dsh-neigong"
+      },
+      "metadata": {
+        "category": "tools",
+        "labels": [
+          "featured",
+          "official",
+          "trust:L1",
+          "offline-ready",
+          "industry:traditional-enterprise",
+          "industry:security-core"
+        ],
+        "keywords": [
+          "traditional-enterprise",
+          "security-core",
+          "L1",
+          "offline",
+          "data-app",
+          "neigong-data",
+          "nl2sql",
+          "mcp",
+          "rls",
+          "rag",
+          "bi"
+        ],
+        "sortKeys": {
+          "score": 99
+        },
+        "neigong": {
+          "industries": [
+            "traditional-enterprise",
+            "security-core"
+          ],
+          "trust": "L1",
+          "offlineReady": true,
+          "rationale": {
+            "zh": "内功台官方 L1 严选原生智能问数应用（随镜像内嵌、零运行期外部依赖、纯离线可用）：通过标准 Streamable HTTP MCP 与独立部署的 NeiGong-Data 协同，复用内功台 ee_jwt 实名保权、行级安全（RLS）与企业审批审计链路。",
+            "en": "First-party L1 curated Data Studio app (embedded, zero runtime dependencies, offline-ready): integrates with standalone NeiGong-Data via standard Streamable HTTP MCP while reusing DSH Neigong ee_jwt identity, SQL-level RLS, and audit controls."
+          },
+          "sha256": "e808af23b48d4c9c8175add2935192d84a436a8e86e9077b708bfb0853389fa0",
+          "tarballSizeBytes": 36536,
+          "auditedAt": "2026-12-17T04:46:42.068Z",
+          "scanSummary": {
+            "installScripts": 0,
+            "secrets": 0,
+            "unauthHttpWarnings": 0,
+            "unauthHttpCheckScope": "embedded-official-tarball-and-static-text"
+          }
+        }
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1797482802,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-0 <0.3.0-0",
+            "node": ">=20.0.0"
+          },
+          "integritySha256": "e808af23b48d4c9c8175add2935192d84a436a8e86e9077b708bfb0853389fa0"
+        }
+      ]
+    },
+    {
       "name": "@dsh-neigong/legacy-probe",
       "title": {
         "zh": "内功台老系统勘测工作台",
         "en": "DSH Neigong Legacy Probe"
       },
       "description": {
-        "zh": "内功台官方 L3 严选插件：面向无接口文档的传统 ERP / OA / 费控 / C/S 老系统，提供默认关闭的多会话安全门禁、1 秒本地 HAR 凭据脱敏、4 套中文向导与可选浏览器 CDP / 离线仿真沙箱能力，直接产出内功台声明式扩展。",
-        "en": "Official L3 DSH Neigong plugin for undocumented legacy ERP/OA/Finance/C/S systems: default-off per-session safety gate, 1s local HAR credential sanitization, 4 guided workflows, and optional CDP/sandbox analysis outputting declarative extensions."
+        "zh": "内功台官方 L3 严选插件：面向无接口文档的传统 ERP / OA / 费控 / C/S 老系统，提供默认关闭的多会话安全门禁、1 秒本地 HAR 凭据脱敏、5 套中文向导（含看屏勘测）与可选浏览器 CDP / 离线仿真沙箱能力，直接产出内功台声明式扩展。",
+        "en": "Official L3 DSH Neigong plugin for undocumented legacy ERP/OA/Finance/C/S systems: default-off per-session safety gate, 1s local HAR credential sanitization, 5 guided workflows (including screen-scout), and optional CDP/sandbox analysis outputting declarative extensions."
       },
       "author": "DSH Neigong",
       "homepage": "",
@@ -105,8 +183,8 @@
             "zh": "内功台官方 L3 严选老系统勘测插件（内置 L3 本体，需配套镜像或预置 rea-agents 依赖）：内置 1 秒本地 HAR 凭据脱敏与默认关闭的多会话安全门禁，按需开启浏览器 CDP 签名分析与离线仿真沙箱联调，直出内功台声明式扩展。",
             "en": "First-party L3 curated Legacy Probe plugin (embedded L3 shell; requires mirrored or pre-staged rea-agents): 1s local HAR credential sanitization, default-off per-session safety gate, and optional CDP signature tracing & offline sandbox."
           },
-          "sha256": "157418bfa70e6686230e2b5d93cfabf856db4da958712430bf5d603a9f6e4e4d",
-          "tarballSizeBytes": 39848,
+          "sha256": "d547443c3609c41655bf4d91dba4b3823c95fc639a7eaeee2fd28633a57f22e3",
+          "tarballSizeBytes": 40914,
           "auditedAt": "2026-12-06T15:28:25.047Z",
           "scanSummary": {
             "installScripts": 0,
@@ -127,7 +205,7 @@
             "dsh": ">=0.2.2-rc.1 <0.3.0-0",
             "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
           },
-          "integritySha256": "157418bfa70e6686230e2b5d93cfabf856db4da958712430bf5d603a9f6e4e4d"
+          "integritySha256": "d547443c3609c41655bf4d91dba4b3823c95fc639a7eaeee2fd28633a57f22e3"
         }
       ]
     },
@@ -2943,5 +3021,6 @@
         }
       ]
     }
-  ]
+  ],
+  "total": 43
 }

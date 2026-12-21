@@ -89,6 +89,7 @@ export const organization = {
   jobLog: "Job log",
   localLogin: "Local employees sign in with a username and password. Manage these accounts under Employees.",
   ssoDirectory: "Enterprise SSO and Feishu directory",
+  wecomDirectory: "WeCom directory and member auto-alignment",
   failedCalls: "Failed calls",
   governance: "Administrative controls and approvals",
   approvalInbox: "Configuration changes and two-person approvals",

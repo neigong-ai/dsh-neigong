@@ -108,7 +108,7 @@
 
 <img src="docs/assets/neigong-data-chat-hybrid.png" alt="内功台原生对话融合智能问数台：对话流内直接输出交互式柱状图、明细表导出、SQL 核验与制度引用，右侧栏同步展示数据地图与已核验业务指标" width="100%" />
 
-<sub><b>原生对话 + 交互图表 + 右侧数据地图</b>：底部原生输入框内置 <code>● 智能问数</code> 胶囊，回复流内直接切换柱状/折线/饼图与明细表并导出 CSV，右侧栏展示授权物理表与已核验业务指标，一键发到左侧对话继续追问。</sub>
+<sub><b>原生对话 + 交互图表 + 右侧数据地图</b>：底部原生输入框内置 <code>● 智能问数</code> 胶囊，回复流内直接切换柱状/折线/饼图与明细表并导出 CSV，自动透出 <code>ee_jwt</code> 行级安全（RLS）徽章并支持一键反馈纠偏回流语义层飞轮；右侧栏展示授权物理表、RLS 规则与已核验业务指标，一键发到左侧对话继续追问。</sub>
 
 <table>
   <tr>
@@ -471,7 +471,8 @@ curl -sSL http://<server>/setup.sh | sh
 | [platform/](platform/README.md) | 企业级 AI 控制平面（单二进制 + 内嵌管理台） | Go 1.27、React 19、Tailwind 4、PostgreSQL | [DSH Neigong (Apache-2.0+)](platform/LICENSE) |
 | [agent/](agent/README.zh.md) | 员工端桌面 / Web / CLI Agent（端侧推理执行） | TypeScript、Node ≥ 24.9、Electron、Python SDK | [MIT（上游）](agent/LICENSE) / [DSH Neigong](LICENSE) |
 | [neigong-market/](neigong-market/README.md) | 内功台严选市场（42 严选插件 · 4 行业包 · [在线站点](https://market.neigong.mediaprogram.cn)） | 只读 `/npm/` 协议、Format-1 `index.json`、SHA-256 报告 | [DSH Neigong (Apache-2.0+)](LICENSE) |
-| [integrations/](integrations/README.md) | 真实老系统保权验证中心（Redmine 6 · Gitea 1.22） | Docker Compose + 一键端到端保权脚本（`verify.mjs`） | [DSH Neigong (Apache-2.0+)](LICENSE) |
+| [integrations/](integrations/README.md) | 真实老系统保权验证中心（Redmine 6 · Gitea 1.22 · Odoo 17 · 腾讯 TAPD） | Docker Compose + 一键端到端保权脚本（`verify.mjs`） | [DSH Neigong (Apache-2.0+)](LICENSE) |
+| [scenarios/vastdb-corp/](scenarios/vastdb-corp/README.md) | 行业全真实企业联合 POC 靶场（瀚海数据 5 系统 + 真实企微全员对齐） | 零改源码官方容器 + 线上 TAPD + 企微长连接 + 6 大剧本一键验真 | [DSH Neigong (Apache-2.0+)](LICENSE) |
 | [压测与红队实测报告](docs/reports/2026-12-03_real-scenario-stress-test.md) | 6 大真实老系统与并发红队实测全记录 | 动态签名、RS256 `ee_jwt`、30 路并发与 `legacy-probe` | — |
 | [website/index.html](website/index.html) | 项目官网（3D 交互展台 + 8 集视频 · [在线访问](https://vibeinging.github.io/dsh-neigong/)） | 纯静态零外链 HTML/CSS/JS | [DSH Neigong (Apache-2.0+)](LICENSE) |
 | [deck/index.html](deck/index.html) | 产品汇报 Deck（13 页决策者视角 · 附 [PDF 版](deck/dsh-neigong-deck.pdf)） | 纯静态 HTML 幻灯片 | [DSH Neigong (Apache-2.0+)](LICENSE) |
@@ -481,7 +482,7 @@ curl -sSL http://<server>/setup.sh | sh
 | [跨系统身份枢纽与保权指南](platform/docs/identity-federation.md) | 多身份源、SCIM 2.0、外部映射与转岗收权 | Fail-Closed 映射、工具部门限定 | — |
 | [微应用工作台规范](platform/docs/workbench-panels.md) | 老系统数据面板与 AI 协同设计 | KPI、表格筛选/抽屉、看板、内置表表单 | — |
 | [插件与扩展协议](platform/docs/plugins.md) | 声明式/服务扩展、凭据托管与插件治理 | OpenAPI、OAuth、命名凭据、依赖检查 | — |
-| [国内 IM 零公网接入](platform/docs/im-channels.md) | 飞书长连接 / 钉钉 Stream / 企业微信智能机器人 | 零公网 IP、员工自绑定与写确认卡 | — |
+| [国内 IM 零公网接入](platform/docs/im-channels.md) | 飞书长连接 / 钉钉 Stream / 企业微信智能机器人与全员个人号自动对齐 | 1 个机器人服务全司、通讯录自动对齐、写确认卡 | — |
 | [飞书与目录集成](platform/docs/feishu.md) | 飞书 SSO、通讯录同步与审批卡片 | 同步支持 LDAP / OIDC | — |
 
 ---

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
-import { PackageOpen } from "lucide-react";
+import { PackageOpen, PlugZap } from "lucide-react";
 import { api, type ExtAdminParam, type ExtConfigField, type ExtPackage, type ExtPlan, type ExtText } from "../lib/api";
 import { useAction } from "../lib/use-api";
 import { ErrorNote } from "./api-ui";
@@ -59,12 +59,63 @@ function parsed(p: ExtAdminParam, text: string): unknown {
   return text;
 }
 
+type ExtensionInstallCoreProps = {
+  directServicePath?: string;
+  label?: string;
+  variant?: "primary" | "secondary" | "ghost";
+  size?: "sm" | "md";
+  disabled?: boolean;
+  onInstalled?: () => void;
+};
+
 /**
  * 「安装扩展」按钮（docs/plugins.md §9.4，第 1 批）：选声明式扩展的 zip 包或清单 + 接口文档，
  * 先检查并列出安装计划（会发往哪些地址、用谁的身份、哪些是写操作、要设置的参数、升级时变了什么），
  * 管理员看过、填好之后再装成企业连接。
  */
 export function InstallExtensionButton() {
+  return <ExtensionInstallCore />;
+}
+
+/**
+ * 官方内置连接器一键接入/配置按钮：直接向本机单二进制内置端点（/builtin-adapters/*）
+ * 发起检查并弹出类型化配置安装向导，无需管理员手填地址或额外部署适配进程。
+ */
+export function BuiltinConnectorInstallButton({
+  servicePath,
+  label,
+  variant = "primary",
+  size = "sm",
+  disabled,
+  onInstalled,
+}: {
+  servicePath: string;
+  label: string;
+  variant?: "primary" | "secondary" | "ghost";
+  size?: "sm" | "md";
+  disabled?: boolean;
+  onInstalled?: () => void;
+}) {
+  return (
+    <ExtensionInstallCore
+      directServicePath={servicePath}
+      label={label}
+      variant={variant}
+      size={size}
+      disabled={disabled}
+      onInstalled={onInstalled}
+    />
+  );
+}
+
+function ExtensionInstallCore({
+  directServicePath,
+  label,
+  variant = "secondary",
+  size = "md",
+  disabled,
+  onInstalled,
+}: ExtensionInstallCoreProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const input = useRef<HTMLInputElement>(null);
@@ -153,7 +204,11 @@ export function InstallExtensionButton() {
     );
     if (!r.ok) return setError(r.error);
     close();
-    navigate(`/assets/${r.value.asset.id}`);
+    if (onInstalled) {
+      onInstalled();
+    } else {
+      navigate(`/assets/${r.value.asset.id}`);
+    }
   };
 
   const check = plan?.check;
@@ -178,9 +233,20 @@ export function InstallExtensionButton() {
           e.target.value = "";
         }}
       />
-      <Button variant="secondary" disabled={busy} onClick={() => setStart(true)}>
-        <PackageOpen size={15} /> {t("extensions.install")}
-      </Button>
+      {directServicePath ? (
+        <Button
+          variant={variant}
+          size={size}
+          disabled={disabled || busy}
+          onClick={() => void checkPackage({ service_url: `${window.location.origin}${directServicePath}` })}
+        >
+          <PlugZap size={size === "sm" ? 13 : 15} /> {label || t("extensions.install")}
+        </Button>
+      ) : (
+        <Button variant={variant} size={size} disabled={disabled || busy} onClick={() => setStart(true)}>
+          <PackageOpen size={15} /> {label || t("extensions.install")}
+        </Button>
+      )}
 
       <Dialog open={start} onOpenChange={setStart}>
         <DialogContent data-extension-start>

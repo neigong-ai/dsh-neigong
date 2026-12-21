@@ -169,6 +169,41 @@
   "blacklist": [],
   "entries": [
     {
+      "name": "@dsh-neigong/data-app",
+      "title": {
+        "zh": "内功台智能问数台（NeiGong-Data）",
+        "en": "DSH Neigong Data Studio (NeiGong-Data)"
+      },
+      "description": {
+        "zh": "内功台官方 L1 严选数据与知识原生应用：纯标准 MCP 驱动，零硬编码地址与密钥，自动发现经企业连接接入的独立 NeiGong-Data 服务，原生融合对话内交互图表（柱/折/饼/明细表）、ee_jwt 行级安全（RLS）可视化徽章、脱敏护栏、原地只读 SQL 核验、反馈调优飞轮、数据地图与制度溯源工作台。",
+        "en": "Official L1 DSH Neigong Data & Knowledge native app: 100% standard MCP-driven with zero hardcoded URLs or secrets, auto-discovering standalone NeiGong-Data services connected via enterprise MCP gateways with inline interactive charts, ee_jwt row-level security (RLS) badges, masking guards, verifiable read-only SQL, feedback-to-semantics loop, data atlas, and policy citations."
+      },
+      "industries": [
+        "traditional-enterprise",
+        "security-core"
+      ],
+      "trust": "L1",
+      "offlineReady": true,
+      "featured": true,
+      "official": true,
+      "officialEmbedded": true,
+      "embeddedTarball": "../platform/server/internal/registry/official_data_app.tgz",
+      "score": 99,
+      "keywords": [
+        "data-app",
+        "neigong-data",
+        "nl2sql",
+        "mcp",
+        "rls",
+        "rag",
+        "bi"
+      ],
+      "rationale": {
+        "zh": "内功台官方 L1 严选原生智能问数应用（随镜像内嵌、零运行期外部依赖、纯离线可用）：通过标准 Streamable HTTP MCP 与独立部署的 NeiGong-Data 协同，复用内功台 ee_jwt 实名保权、行级安全（RLS）与企业审批审计链路。",
+        "en": "First-party L1 curated Data Studio app (embedded, zero runtime dependencies, offline-ready): integrates with standalone NeiGong-Data via standard Streamable HTTP MCP while reusing DSH Neigong ee_jwt identity, SQL-level RLS, and audit controls."
+      }
+    },
+    {
       "name": "@dsh-neigong/legacy-probe",
       "title": {
         "zh": "内功台老系统勘测工作台",

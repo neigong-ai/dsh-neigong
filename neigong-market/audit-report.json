@@ -16,10 +16,27 @@
   "blacklist": [],
   "entries": [
     {
+      "name": "@dsh-neigong/data-app",
+      "version": "0.2.0",
+      "tarballSizeBytes": 36536,
+      "sha256": "e808af23b48d4c9c8175add2935192d84a436a8e86e9077b708bfb0853389fa0",
+      "trust": "L1",
+      "offlineReady": true,
+      "officialEmbedded": true,
+      "industries": [
+        "traditional-enterprise",
+        "security-core"
+      ],
+      "passed": true,
+      "fileCount": 8,
+      "dependenciesCount": 0,
+      "findings": []
+    },
+    {
       "name": "@dsh-neigong/legacy-probe",
       "version": "0.1.0",
       "tarballSizeBytes": 39848,
-      "sha256": "157418bfa70e6686230e2b5d93cfabf856db4da958712430bf5d603a9f6e4e4d",
+      "sha256": "d547443c3609c41655bf4d91dba4b3823c95fc639a7eaeee2fd28633a57f22e3",
       "trust": "L3",
       "offlineReady": false,
       "officialEmbedded": true,
@@ -756,5 +773,6 @@
       "dependenciesCount": 0,
       "findings": []
     }
-  ]
+  ],
+  "total": 43
 }

@@ -215,6 +215,9 @@ func (s *Server) Handler() http.Handler {
 		mux.Handle(rt.pattern, rt.handler(s))
 	}
 
+	// 内置官方企业系统适配器（单二进制免额外部署；仍然走完整 ee_jwt RS256 验签与权限隔离）
+	mux.Handle("/builtin-adapters/", s.builtinAdaptersHandler())
+
 	// 没匹配上的接口返回 JSON 404，不要落到前端的 index.html
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) { writeErr(w, http.StatusNotFound, "接口不存在") })
 	mux.HandleFunc("/v1/", func(w http.ResponseWriter, r *http.Request) {
@@ -348,6 +351,7 @@ func notFound(err error) bool { return errors.Is(err, store.ErrNotFound) }
 func (s *Server) RunBackground(ctx context.Context) {
 	go s.runLDAPSync(ctx)
 	go s.runFeishuSync(ctx)
+	go s.runWeComSync(ctx)
 	if s.imMgr != nil {
 		go s.imMgr.Start(ctx)
 	}

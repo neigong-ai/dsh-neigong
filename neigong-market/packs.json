@@ -60,6 +60,7 @@
         "en": "For enterprises with legacy ERP/OA/CRM or Windows desktop apps: combines Legacy Probe, Better Sidebar, local BM25 RAG, WYSIWYG Markdown, verifiable reports, pre-approval consult, and guarded UIA control."
       },
       "plugins": [
+        "@dsh-neigong/data-app",
         "@dsh-neigong/legacy-probe",
         "@dsh-neigong/remote-ssh",
         "dsh-better-sidebar",

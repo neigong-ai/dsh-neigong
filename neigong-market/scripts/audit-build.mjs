@@ -287,7 +287,55 @@ async function auditEmbeddedEntry(entry, up, auditedAt, reportEntries, auditedPl
   console.log(`  [PASS] ${entry.name}@${latestVer} (embedded, ${Math.round(buf.length / 1024)}KB, sha256:${sha256.slice(0, 12)}, ${entry.trust})`)
 }
 
+// Re-audit one locally packaged plugin without refreshing unrelated npm packages.
+async function updateEmbedded(name, candidate) {
+  const entry = catalog.entries.find(item => item.name === name && item.officialEmbedded)
+  if (!entry) throw new Error('Unknown embedded plugin: ' + name)
+  const indexPath = path.join(ROOT, 'index.json')
+  const reportPath = path.join(ROOT, 'audit-report.json')
+  const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'))
+  const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'))
+  const pluginIndex = index.plugins.findIndex(item => item.name === name)
+  const reportIndex = report.entries.findIndex(item => item.name === name)
+  if (pluginIndex < 0 || reportIndex < 0) throw new Error('Run the full audit to add a new plugin')
+  const entries = []
+  const plugins = []
+  const now = new Date().toISOString()
+  const destination = path.resolve(ROOT, entry.embeddedTarball)
+  const source = candidate ? path.resolve(candidate) : destination
+  await auditEmbeddedEntry({ ...entry, embeddedTarball: source }, undefined, now, entries, plugins)
+  if (!entries[0]?.passed || !plugins[0]) throw new Error('Embedded plugin audit failed')
+  const old = report.entries[reportIndex]
+  if (old.version === entries[0].version && old.sha256 !== entries[0].sha256) {
+    throw new Error('Embedded plugin content changed without a version bump: ' + name)
+  }
+  const embeddedIndex = path.resolve(ROOT, '../platform/server/internal/registry/neigong_market_index.json')
+  const published = index.plugins[pluginIndex].versions[0]
+  if (published.version === entries[0].version && published.integritySha256 !== entries[0].sha256) {
+    throw new Error('Published content changed without a version bump: ' + name)
+  }
+  if (process.argv[2] === '--verify-embedded') {
+    if (old.version !== entries[0].version || old.sha256 !== entries[0].sha256 ||
+        published.version !== old.version || published.integritySha256 !== old.sha256 ||
+        index.plugins[pluginIndex].metadata.neigong.sha256 !== old.sha256 ||
+        !fs.readFileSync(indexPath).equals(fs.readFileSync(embeddedIndex))) {
+      throw new Error('Embedded plugin, catalog and audit report must agree: ' + name)
+    }
+    return
+  }
+  if (source !== destination) fs.copyFileSync(source, destination)
+  index.plugins[pluginIndex] = plugins[0]
+  report.entries[reportIndex] = entries[0]
+  index.metadata.generatedAt = report.generatedAt = now
+  const snapshot = JSON.stringify(index, null, 2) + '\n'
+  fs.writeFileSync(indexPath, snapshot)
+  fs.writeFileSync(embeddedIndex, snapshot)
+  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n')
+}
+
 async function main() {
+  if (process.argv[2] === '--embedded') return updateEmbedded(process.argv[3], process.argv[4])
+  if (process.argv[2] === '--verify-embedded') return updateEmbedded(process.argv[3])
   console.log('1. Fetching upstream dsh-market baseline...')
   const upstream = await fetchJson(catalog.upstreamFeeds)
   const upstreamPlugins = upstream.data.plugins || []

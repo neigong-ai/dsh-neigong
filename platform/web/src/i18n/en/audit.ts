@@ -155,11 +155,15 @@ export default {
       config: { plan: "Planned config change", test: "Tested config change" },
       change_request: { create: "Submitted change request", apply: "Applied change request", reject: "Rejected change request" },
       oidc: { update: "Changed OIDC config", test: "Tested OIDC connection", feishu_sync: "Synced Feishu organization" },
+      wecom: {
+        config: { update: "Updated WeCom directory config", test: "Tested WeCom directory API" },
+        directory: { sync: "Synced WeCom directory auto-alignment" },
+      },
       im: {
         chat: "IM bot chat",
         write_confirm: "IM write confirmation",
         channel: { create: "Created IM channel", update: "Updated IM channel", delete: "Deleted IM channel", test: "Tested IM channel", reconnect: "Reconnected IM channel" },
-        bind: { create: "Bound IM identity", delete: "Removed IM binding", confirm: "Confirmed IM self-binding" },
+        bind: { create: "Bound IM identity", align: "Auto-aligned company IM identities", delete: "Removed IM binding", confirm: "Confirmed IM self-binding" },
       },
       access: { request: "Requested access", request_approve: "Approved access request", request_reject: "Rejected access request", explain: "Explained access decision", simulate: "Simulated access" },
       app: { export: "Exported app", import: "Imported app", import_check: "Checked app import", unpublish: "Unpublished app", restore: "Restored app", handoff: "Transferred app", audience_preview: "Previewed audience", availability: "Updated department availability" },

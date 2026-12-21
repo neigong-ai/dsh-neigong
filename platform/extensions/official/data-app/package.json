@@ -1,0 +1,78 @@
+{
+  "name": "@dsh-neigong/data-app",
+  "version": "0.2.1",
+  "description": "内功台智能问数与知识库原生应用：纯标准 MCP 驱动，自动发现已接入内功台的独立 NeiGong-Data 服务，原生融合对话内交互图表、ee_jwt 行级安全（RLS）可视徽章、只读 SQL 核验、反馈调优飞轮、数据地图与制度溯源工作台。",
+  "license": "Apache-2.0",
+  "author": "DSH Neigong",
+  "homepage": "https://github.com/neigong-ai/dsh-neigong/tree/main/platform/extensions/official/data-app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/neigong-ai/dsh-neigong"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-neigong",
+    "neigong-data",
+    "mcp",
+    "nl2sql",
+    "rag",
+    "bi",
+    "analytics"
+  ],
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./discovery": "./lib/discovery.js",
+    "./format": "./lib/format.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-0 <0.3.0-0",
+    "node": ">=20.0.0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "dsh-neigong": {
+    "title": "智能问数台",
+    "category": "ui",
+    "kind": "plugin"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.4"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  }
+}

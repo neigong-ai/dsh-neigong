@@ -280,6 +280,45 @@ func (s *Store) LookupIMBinding(ctx context.Context, platform, externalUserID st
 		&b.ID, &b.Platform, &chID, &b.ExternalUserID, &b.ExternalName,
 		&b.UserID, &b.Username, &b.DisplayName, &b.Department, &b.Source, &b.CreatedAt, &b.UpdatedAt,
 	)
+	if errors.Is(err, sql.ErrNoRows) && platform == IMPlatformWeCom {
+		// 企业微信同一企业内 userid 不区分大小写；若通讯录导入与回调大小写不同，仅在唯一命中时自动回退匹配。
+		rows, qerr := s.db.QueryContext(ctx, `
+			SELECT b.id, b.platform, b.channel_id, b.external_user_id, b.external_name,
+			       b.user_id, u.username, u.display_name, u.department, b.source, b.created_at, b.updated_at
+			FROM im_user_bindings b
+			JOIN users u ON u.id = b.user_id
+			WHERE b.platform = $1 AND LOWER(b.external_user_id) = LOWER($2)
+			ORDER BY b.id ASC
+			LIMIT 2
+		`, platform, externalUserID)
+		if qerr != nil {
+			return nil, qerr
+		}
+		defer rows.Close()
+		var matches []IMUserBinding
+		for rows.Next() {
+			var item IMUserBinding
+			var cid sql.NullInt64
+			if serr := rows.Scan(
+				&item.ID, &item.Platform, &cid, &item.ExternalUserID, &item.ExternalName,
+				&item.UserID, &item.Username, &item.DisplayName, &item.Department, &item.Source, &item.CreatedAt, &item.UpdatedAt,
+			); serr != nil {
+				return nil, serr
+			}
+			if cid.Valid {
+				v := cid.Int64
+				item.ChannelID = &v
+			}
+			matches = append(matches, item)
+		}
+		if rerr := rows.Err(); rerr != nil {
+			return nil, rerr
+		}
+		if len(matches) == 1 {
+			return &matches[0], nil
+		}
+		return nil, ErrNotFound
+	}
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}

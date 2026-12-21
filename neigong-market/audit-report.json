@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T15:28:25.047Z",
+  "generatedAt": "2026-12-21T09:39:09.469Z",
   "upstreamBaseline": {
     "url": "https://dshmarket.com/index.json",
     "total": 7739,
@@ -16,10 +16,27 @@
   "blacklist": [],
   "entries": [
     {
+      "name": "@dsh-neigong/data-app",
+      "version": "0.2.1",
+      "tarballSizeBytes": 36647,
+      "sha256": "31db93713eb67de4fbd4f4f12463b99bfcd504d87f34d0919eb935925c986f06",
+      "trust": "L1",
+      "offlineReady": true,
+      "officialEmbedded": true,
+      "industries": [
+        "traditional-enterprise",
+        "security-core"
+      ],
+      "passed": true,
+      "fileCount": 8,
+      "dependenciesCount": 0,
+      "findings": []
+    },
+    {
       "name": "@dsh-neigong/legacy-probe",
       "version": "0.1.0",
       "tarballSizeBytes": 39848,
-      "sha256": "157418bfa70e6686230e2b5d93cfabf856db4da958712430bf5d603a9f6e4e4d",
+      "sha256": "d547443c3609c41655bf4d91dba4b3823c95fc639a7eaeee2fd28633a57f22e3",
       "trust": "L3",
       "offlineReady": false,
       "officialEmbedded": true,
@@ -756,5 +773,6 @@
       "dependenciesCount": 0,
       "findings": []
     }
-  ]
+  ],
+  "total": 43
 }

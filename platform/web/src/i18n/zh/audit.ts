@@ -153,11 +153,15 @@ export default {
       config: { plan: "生成配置变更计划", test: "校验配置变更" },
       change_request: { create: "提交变更申请", apply: "审批执行变更", reject: "驳回变更申请" },
       oidc: { update: "修改 OIDC 配置", test: "测试 OIDC 连接", feishu_sync: "飞书组织同步" },
+      wecom: {
+        config: { update: "修改企微通讯录同步配置", test: "测试企微通讯录连通性" },
+        directory: { sync: "企微全员通讯录自动对齐" },
+      },
       im: {
         chat: "IM 机器人对话",
         write_confirm: "IM 写操作确认",
         channel: { create: "新建 IM 渠道", update: "修改 IM 渠道", delete: "删除 IM 渠道", test: "测试 IM 渠道", reconnect: "重连 IM 渠道" },
-        bind: { create: "绑定 IM 身份", delete: "解除 IM 绑定", confirm: "员工确认绑定 IM" },
+        bind: { create: "绑定 IM 身份", align: "批量自动对齐全员 IM 身份", delete: "解除 IM 绑定", confirm: "员工确认绑定 IM" },
       },
       access: { request: "申请访问", request_approve: "通过访问申请", request_reject: "驳回访问申请", explain: "解释权限判定", simulate: "模拟权限访问" },
       app: { export: "导出应用", import: "导入应用", import_check: "预检应用导入", unpublish: "下架应用", restore: "恢复上架", handoff: "移交应用", audience_preview: "预览可见范围", availability: "调整部门可见范围" },

@@ -79,13 +79,16 @@ jobs:
             extensions/official/ee-jwt-adapter \
             extensions/examples/demo-extension \
             extensions/official/legacy-http-proxy \
-            extensions/official/redmine-adapter; do
+            extensions/official/redmine-adapter \
+            extensions/official/tapd-adapter \
+            extensions/official/odoo-erp-adapter; do
             (cd "$dir" && go vet ./... && go test ./...) || exit 1
           done
           for dir in \
             extensions/official/claude-code \
             extensions/official/legacy-probe \
-            extensions/official/remote-ssh; do
+            extensions/official/remote-ssh \
+            extensions/official/data-app; do
             (cd "$dir" && npm test) || exit 1
           done
 
@@ -152,7 +155,7 @@ jobs:
 
       - name: Test extensions
         run: |
-          foreach ($dir in @('extensions/sdk-go', 'extensions/official/ee-jwt-adapter', 'extensions/examples/demo-extension', 'extensions/official/legacy-http-proxy', 'extensions/official/redmine-adapter')) {
+          foreach ($dir in @('extensions/sdk-go', 'extensions/official/ee-jwt-adapter', 'extensions/examples/demo-extension', 'extensions/official/legacy-http-proxy', 'extensions/official/redmine-adapter', 'extensions/official/tapd-adapter', 'extensions/official/odoo-erp-adapter')) {
             Push-Location $dir
             go vet ./...
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -160,7 +163,7 @@ jobs:
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             Pop-Location
           }
-          foreach ($dir in @('extensions/official/claude-code', 'extensions/official/legacy-probe', 'extensions/official/remote-ssh')) {
+          foreach ($dir in @('extensions/official/claude-code', 'extensions/official/legacy-probe', 'extensions/official/remote-ssh', 'extensions/official/data-app')) {
             Push-Location $dir
             npm test
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

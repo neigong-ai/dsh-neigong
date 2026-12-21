@@ -89,6 +89,7 @@ export const organization = {
   jobLog: "任务日志",
   localLogin: "本地账号可以使用用户名和密码登录。员工账号在「员工管理」维护。",
   ssoDirectory: "企业单点登录与飞书通讯录",
+  wecomDirectory: "企业微信通讯录与全员个人号对齐",
   failedCalls: "失败调用",
   governance: "管理约束与审批",
   approvalInbox: "配置变更与双人审批",

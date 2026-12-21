@@ -1,0 +1,5 @@
+.runtime/
+.env.local
+*.log
+*.pid
+*.har

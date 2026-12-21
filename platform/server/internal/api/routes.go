@@ -305,6 +305,10 @@ func (s *Server) routes() []route {
 		prm("GET /api/admin/auth/feishu/sync", s.handleFeishuSyncStatus, rbac.SettingsManage),
 		prm("POST /api/admin/auth/feishu/sync", s.handleSyncFeishu, rbac.SettingsManage),
 		prm("GET /api/admin/auth/feishu/workspace-url", s.handleFeishuWorkspaceURL, rbac.SettingsManage),
+		prm("GET /api/admin/auth/wecom", s.handleGetWeComDirectory, rbac.SettingsManage),
+		prm("PUT /api/admin/auth/wecom", s.handlePutWeComDirectory, rbac.SettingsManage),
+		prm("POST /api/admin/auth/wecom/test", s.handleTestWeComDirectory, rbac.SettingsManage),
+		prm("POST /api/admin/auth/wecom/sync", s.handleSyncWeComDirectory, rbac.SettingsManage),
 
 		// 国内主流 IM 开箱即用长连接渠道（飞书 / 钉钉 Stream / 企业微信智能机器人）与员工自绑定
 		prm("GET /api/admin/im/channels", s.handleListIMChannels, rbac.SettingsManage),
@@ -315,6 +319,7 @@ func (s *Server) routes() []route {
 		prm("POST /api/admin/im/channels/{id}/reconnect", s.handleReconnectIMChannel, rbac.SettingsManage),
 		prm("GET /api/admin/im/bindings", s.handleListIMBindings, rbac.SettingsManage),
 		prm("POST /api/admin/im/bindings", s.handleCreateIMBinding, rbac.SettingsManage),
+		prm("POST /api/admin/im/bindings/align", s.handleAlignIMBindings, rbac.SettingsManage),
 		prm("DELETE /api/admin/im/bindings/{id}", s.handleDeleteIMBinding, rbac.SettingsManage),
 		{pattern: "GET /api/me/im/bind/{code}", h: s.handleGetIMBindCode, auth: authDeviceApproval},
 		{pattern: "POST /api/me/im/bind/{code}", h: s.handleConfirmIMBindCode, auth: authDeviceApproval},
@@ -410,15 +415,15 @@ func (s *Server) routes() []route {
 		pub("POST /api/agent/feedback-note", s.handleAgentFeedbackNote),
 
 		// 应用自带数据（M13）：网页用；Agent 终端的模型走 /mcp 上的 app__ 工具
-		prm("GET /api/apps/{slug}/data", s.handleAppTables, rbac.PortalView),
-		prm("GET /api/apps/{slug}/data/{table}", s.handleAppRows, rbac.PortalView),
-		prm("POST /api/apps/{slug}/data/{table}", s.handleAppInsert, rbac.PortalView),
-		prm("PATCH /api/apps/{slug}/data/{table}/{id}", s.handleAppUpdate, rbac.PortalView),
-		prm("DELETE /api/apps/{slug}/data/{table}/{id}", s.handleAppDelete, rbac.PortalView),
-		prm("GET /api/apps/{slug}/data/{table}/export", s.handleAppExport, rbac.PortalView),
+		{pattern: "GET /api/apps/{slug}/data", h: s.handleAppTables, auth: authEmployeeAction, perms: []string{rbac.PortalView}},
+		{pattern: "GET /api/apps/{slug}/data/{table}", h: s.handleAppRows, auth: authEmployeeAction, perms: []string{rbac.PortalView}},
+		{pattern: "POST /api/apps/{slug}/data/{table}", h: s.handleAppInsert, auth: authEmployeeAction, perms: []string{rbac.PortalView}},
+		{pattern: "PATCH /api/apps/{slug}/data/{table}/{id}", h: s.handleAppUpdate, auth: authEmployeeAction, perms: []string{rbac.PortalView}},
+		{pattern: "DELETE /api/apps/{slug}/data/{table}/{id}", h: s.handleAppDelete, auth: authEmployeeAction, perms: []string{rbac.PortalView}},
+		{pattern: "GET /api/apps/{slug}/data/{table}/export", h: s.handleAppExport, auth: authEmployeeAction, perms: []string{rbac.PortalView}},
 		// 网页版应用（M14）
-		prm("GET /api/me/apps/{slug}/web", s.handleWebApp, rbac.PortalView),
-		prm("POST /api/me/apps/{slug}/source", s.handleWebAppSource, rbac.PortalView),
+		{pattern: "GET /api/me/apps/{slug}/web", h: s.handleWebApp, auth: authEmployeeAction, perms: []string{rbac.PortalView}},
+		{pattern: "POST /api/me/apps/{slug}/source", h: s.handleWebAppSource, auth: authEmployeeAction, perms: []string{rbac.PortalView}},
 		pub("GET /api/agent/catalog", s.handleAgentCatalog),
 		pub("GET /api/agent/brand/logo", s.handleBrandLogo),
 		prm("PUT /api/admin/brand/logo", s.handleUploadBrandLogo, rbac.SettingsManage),

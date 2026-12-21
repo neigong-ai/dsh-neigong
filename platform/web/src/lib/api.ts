@@ -2241,10 +2241,72 @@ export const api = {
     request<{ items: IMUserBinding[] }>("GET", `/api/admin/im/bindings${platform ? `?platform=${encodeURIComponent(platform)}` : ""}`).then((r) => r.items),
   createIMBinding: (body: { platform: IMPlatform; external_user_id: string; external_name?: string; user_id: number }) =>
     request<IMUserBinding>("POST", "/api/admin/im/bindings", body),
+  alignIMBindings: (body: WeComRosterAlignPayload) =>
+    request<WeComSyncResult>("POST", "/api/admin/im/bindings/align", body),
   deleteIMBinding: (id: number) => request<{ ok: boolean }>("DELETE", `/api/admin/im/bindings/${id}`),
+  wecomDirectory: () => request<{ config: WeComDirectoryConfig; last: WeComSyncResult | null }>("GET", "/api/admin/auth/wecom"),
+  saveWeComDirectory: (body: WeComDirectoryPayload) =>
+    request<{ config: WeComDirectoryConfig }>("PUT", "/api/admin/auth/wecom", body),
+  testWeComDirectory: (body?: Partial<WeComDirectoryPayload>) =>
+    request<WeComDirectoryTestResult>("POST", "/api/admin/auth/wecom/test", body ?? {}),
+  syncWeComDirectory: () => request<WeComSyncResult>("POST", "/api/admin/auth/wecom/sync", {}),
   imBindInfo: (code: string) => request<IMBindCodeInfo>("GET", `/api/me/im/bind/${encodeURIComponent(code)}`),
   confirmIMBind: (code: string) => request<{ ok: boolean; binding: IMUserBinding }>("POST", `/api/me/im/bind/${encodeURIComponent(code)}`, {}),
 };
+
+export interface WeComDirectoryConfig {
+  enabled: boolean;
+  corp_id: string;
+  secret_set: boolean;
+  secret_hint?: string;
+  api_base?: string;
+  root_department_id?: number;
+  auto_create: boolean;
+  sync_disable: boolean;
+  sync_departments: boolean;
+}
+
+export interface WeComDirectoryPayload {
+  enabled?: boolean;
+  corp_id?: string;
+  corp_secret?: string;
+  api_base?: string;
+  root_department_id?: number;
+  auto_create?: boolean;
+  sync_disable?: boolean;
+  sync_departments?: boolean;
+}
+
+export interface WeComDirectoryTestResult {
+  ok: boolean;
+  departments?: number;
+  members?: number;
+  detail?: string;
+  error?: string;
+}
+
+export interface WeComRosterAlignPayload {
+  platform?: IMPlatform;
+  corp_id?: string;
+  auto_create?: boolean;
+  sync_disable?: boolean;
+  sync_departments?: boolean;
+  csv?: string;
+}
+
+export interface WeComSyncResult {
+  at: string;
+  ok: boolean;
+  mode: "api" | "roster";
+  error?: string;
+  remote: number;
+  aligned: number;
+  created: number;
+  disabled: string[];
+  conflicts: string[];
+  skipped: string[];
+  kept: string[];
+}
 
 export type IMPlatform = "feishu" | "dingtalk" | "wecom";
 

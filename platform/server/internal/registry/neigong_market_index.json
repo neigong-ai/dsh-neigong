@@ -9,7 +9,7 @@
     "en": "Enterprise-curated DSH plugin & industry starter-pack registry: filtered from the public DSH ecosystem, statically scanned on real tarballs, SHA-256 pinned, and grouped by industry."
   },
   "metadata": {
-    "generatedAt": "2026-12-06T15:28:25.047Z",
+    "generatedAt": "2026-12-21T09:39:09.469Z",
     "upstreamSource": "https://dshmarket.com/index.json",
     "upstreamTotal": 7739,
     "curatedTotal": 42,
@@ -61,6 +61,84 @@
     ]
   },
   "plugins": [
+    {
+      "name": "@dsh-neigong/data-app",
+      "title": {
+        "zh": "内功台智能问数台（NeiGong-Data）",
+        "en": "DSH Neigong Data Studio (NeiGong-Data)"
+      },
+      "description": {
+        "zh": "内功台官方 L1 严选数据与知识原生应用：纯标准 MCP 驱动，零硬编码地址与密钥，自动发现经企业连接接入的独立 NeiGong-Data 服务，原生融合对话内交互图表（柱/折/饼/明细表）、ee_jwt 行级安全（RLS）可视化徽章、脱敏护栏、原地只读 SQL 核验、反馈调优飞轮、数据地图与制度溯源工作台。",
+        "en": "Official L1 DSH Neigong Data & Knowledge native app: 100% standard MCP-driven with zero hardcoded URLs or secrets, auto-discovering standalone NeiGong-Data services connected via enterprise MCP gateways with inline interactive charts, ee_jwt row-level security (RLS) badges, masking guards, verifiable read-only SQL, feedback-to-semantics loop, data atlas, and policy citations."
+      },
+      "author": "DSH Neigong",
+      "homepage": "https://github.com/neigong-ai/dsh-neigong/tree/main/platform/extensions/official/data-app",
+      "repository": {
+        "url": "https://github.com/neigong-ai/dsh-neigong"
+      },
+      "metadata": {
+        "category": "tools",
+        "labels": [
+          "featured",
+          "official",
+          "trust:L1",
+          "offline-ready",
+          "industry:traditional-enterprise",
+          "industry:security-core"
+        ],
+        "keywords": [
+          "traditional-enterprise",
+          "security-core",
+          "L1",
+          "offline",
+          "data-app",
+          "neigong-data",
+          "nl2sql",
+          "mcp",
+          "rls",
+          "rag",
+          "bi"
+        ],
+        "sortKeys": {
+          "score": 99
+        },
+        "neigong": {
+          "industries": [
+            "traditional-enterprise",
+            "security-core"
+          ],
+          "trust": "L1",
+          "offlineReady": true,
+          "rationale": {
+            "zh": "内功台官方 L1 严选原生智能问数应用（随镜像内嵌、零运行期外部依赖、纯离线可用）：通过标准 Streamable HTTP MCP 与独立部署的 NeiGong-Data 协同，复用内功台 ee_jwt 实名保权、行级安全（RLS）与企业审批审计链路。",
+            "en": "First-party L1 curated Data Studio app (embedded, zero runtime dependencies, offline-ready): integrates with standalone NeiGong-Data via standard Streamable HTTP MCP while reusing DSH Neigong ee_jwt identity, SQL-level RLS, and audit controls."
+          },
+          "sha256": "31db93713eb67de4fbd4f4f12463b99bfcd504d87f34d0919eb935925c986f06",
+          "tarballSizeBytes": 36647,
+          "auditedAt": "2026-12-21T09:39:09.469Z",
+          "scanSummary": {
+            "installScripts": 0,
+            "secrets": 0,
+            "unauthHttpWarnings": 0,
+            "unauthHttpCheckScope": "embedded-official-tarball-and-static-text"
+          }
+        }
+      },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1797845949,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-0 <0.3.0-0",
+            "node": ">=20.0.0"
+          },
+          "integritySha256": "31db93713eb67de4fbd4f4f12463b99bfcd504d87f34d0919eb935925c986f06"
+        }
+      ]
+    },
     {
       "name": "@dsh-neigong/legacy-probe",
       "title": {
@@ -2943,5 +3021,6 @@
         }
       ]
     }
-  ]
+  ],
+  "total": 43
 }

@@ -1,0 +1,5 @@
+# 内功台智能问数台（纯 MCP 驱动，自动发现已授权的独立 NeiGong-Data MCP 连接）
+- insert:
+    - id: ent-data-app
+      name: '@dsh-neigong/data-app'
+      config: {}

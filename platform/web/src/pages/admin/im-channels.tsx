@@ -31,6 +31,7 @@ import { useAction, useApi } from "../../lib/use-api";
 import { ErrorNote, LoadState } from "../../components/api-ui";
 import { Drawer } from "../../components/drawer";
 import { Combobox } from "../../components/pickers";
+import { WeComDirectoryCard } from "../../components/wecom-directory-card";
 import { Badge, Button, Card, Empty, Field, Notice, PageHeader, PasswordInput, ToggleRow, cx, inputCls, type Tone } from "../../components/ui";
 
 const PLATFORMS: {
@@ -512,6 +513,8 @@ export default function AdminIMChannels() {
       ) : (
         <div className="space-y-4">
           <p className="text-sm text-neutral-600">{t("im.bindings.desc")}</p>
+
+          <WeComDirectoryCard onAligned={() => bindingsApi.reload()} />
 
           <Card className="p-4">
             <h3 className="mb-3 text-sm font-semibold text-neutral-900">{t("im.bindings.addTitle")}</h3>

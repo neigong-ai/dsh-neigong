@@ -14,6 +14,7 @@ RUN pnpm build
 FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS server
 ARG TARGETOS=linux
 ARG TARGETARCH=amd64
+COPY extensions/ /src/extensions/
 WORKDIR /src/server
 COPY server/go.mod server/go.sum ./
 RUN go mod download

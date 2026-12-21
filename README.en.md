@@ -101,6 +101,29 @@ Rather than a bare chat window, the DSH Neigong Desktop Client ships a **customi
   </tr>
 </table>
 
+### 4. Native Chat Data Studio (Standalone `NeiGong-Data` × Standard MCP)
+
+Deploy the standalone open-source **NeiGong-Data** NL2SQL & document intelligence server independently, register its Streamable HTTP MCP endpoint inside DSH Neigong Enterprise Connections (with 1-click `ee_jwt` per-user identity & SQL-level RLS), and pair it with the built-in L1 plugin **`@dsh-neigong/data-app`**. Zero credentials touch the client—interactive charts, verifiable SQL, row-level security badges, feedback-to-semantics controls, and policy citations render inline inside DSH's native chat stream while the official right sidebar hosts the Data Atlas & Policy Search:
+
+<img src="docs/assets/neigong-data-chat-hybrid.png" alt="DSH Neigong Native Chat Data Studio: inline interactive bar chart, CSV export, SQL inspection, policy citations, and right-sidebar Data Atlas" width="100%" />
+
+<sub><b>Native Chat + Interactive Charts + Right-Sidebar Data Atlas</b>: Built-in <code>● 智能问数</code> composer pill, inline Bar/Line/Pie/Table toggle with CSV export, <code>ee_jwt</code> RLS badges &amp; one-click feedback-to-semantics loop, paired with authorized tables, RLS policies, and verified business metrics in the right sidebar.</sub>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Verifiable Read-Only SQL × 3-Way RRF Policy Citations</strong><br />
+      <sub>Expand read-only SQL inline (with live edit &amp; re-run) alongside source policy clauses; search enterprise documents in the right sidebar with live relevance bars.</sub><br /><br />
+      <img src="docs/assets/neigong-data-sql-knowledge.png" alt="DSH Neigong Data Studio: inline read-only SQL inspection, expandable citations, and right-sidebar hybrid policy search" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>Monthly Trend Line Charts × Field Semantics &amp; Masking Atlas</strong><br />
+      <sub>Automatically renders smooth trend lines for time-series dimensions while the right-sidebar Data Atlas exposes column definitions, RLS isolation rules, masking guards, and 20-row previews.</sub><br /><br />
+      <img src="docs/assets/neigong-data-trend-atlas.png" alt="DSH Neigong Data Studio: monthly revenue trend chart and right-sidebar table schema & masking inspector" width="100%" />
+    </td>
+  </tr>
+</table>
+
 **6 Live End-to-End Showroom Apps Built Into the Sandbox:**
 
 | Showroom App | Connected Systems | Live Capabilities |
@@ -184,7 +207,7 @@ Following our **"Standalone Governance Backend + Pure MCP Native Plugin (Zero Cl
 | Domain | Standalone Repo (Apache-2.0) | Native NeiGong Plugin | Key Capabilities & Security Boundaries |
 | --- | --- | --- | --- |
 | **Human Resources (HR)** | **[neigong-ai/neigong-hr](https://github.com/neigong-ai/neigong-hr)** | **[`@dsh-neigong/hr-app`](https://github.com/neigong-ai/neigong-hr/tree/main/neigong-app)**<br>*(Single Adaptive Plugin)* | Standalone HR database, 4 topic KBs (`all_employees` vs `hr_only`), PII masking, Human-in-the-Loop approvals & **13-tool Dual-Scope HR MCP**. Automatically renders **New-Hire Onboarding Checklist + Policy Q&A + Self-Service** for employees, and unlocks **Cockpit + Masked Roster + Approval Desk** for HR teams |
-| **Enterprise Data & RAG** | **[neigong-ai/neigong-data](https://github.com/neigong-ai/neigong-data)** | **[`@dsh-neigong/data-app`](https://github.com/neigong-ai/neigong-data/blob/main/docs/05-MCP%E4%B8%8E%E5%86%85%E5%8A%9F%E5%8F%B0%E9%9B%86%E6%88%90.md)**<br>*(Data & Policy Studio)* | Read-only MDL/Vanna NL2SQL, 6-rule column masking, multi-format document ingestion (PDF/Office visual pages + tables + 3-signal RRF retrieval) & Streamable HTTP MCP |
+| **Enterprise Data & RAG** | **[neigong-ai/neigong-data](https://github.com/neigong-ai/neigong-data)** | **[`@dsh-neigong/data-app`](platform/extensions/official/data-app/README.md)**<br>*(Data & Policy Studio)* | Read-only MDL/Vanna NL2SQL, 6-rule column masking, multi-format document ingestion (PDF/Office visual pages + tables + 3-signal RRF retrieval) & Streamable HTTP MCP |
 
 ### HR Industry Showcase: [`NeiGong-HR`](https://github.com/neigong-ai/neigong-hr) × `@dsh-neigong/hr-app`
 

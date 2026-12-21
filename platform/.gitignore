@@ -18,6 +18,7 @@ node_modules
 *.dump
 *.tgz
 !/server/internal/registry/official_legacy_probe.tgz
+!/server/internal/registry/official_data_app.tgz
 *.zip
 *.dmg
 *.exe

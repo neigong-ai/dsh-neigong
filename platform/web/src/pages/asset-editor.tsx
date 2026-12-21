@@ -58,6 +58,257 @@ const CONNECTION_PRESETS: Record<string, { slug: string; spec: Partial<AssetSpec
   },
 };
 
+const APP_PRESETS: Record<string, { slug: string; spec: Partial<AssetSpec> }> = {
+  "rd-sla-copilot": {
+    slug: "rd-sla-copilot",
+    spec: {
+      title: "研发缺陷与客户 SLA 联合工作台",
+      description: "跨腾讯 TAPD 与 Redmine 协同 OA 的研运联动工作台：实名对齐员工双系统身份，实时聚合本人名下缺陷与白金客户 SLA 工单，支持一键 AI 溯源排障与四段式回写。",
+      icon: "🛠️",
+      launch: "dedicated",
+      web: true,
+      connections: ["tapd-prod", "legacy-oa"],
+      persona:
+        "你是研发与客户 SLA 协同专家。你同时连接腾讯 TAPD（tapd-prod）与 Redmine 客户工单系统（legacy-oa），所有操作均以当前员工实名身份运行。请优先调用只读工具核查缺陷详情、评论与关联客户工单，按客户 SLA 等级与严重程度排出处理优先级；需要回写 TAPD 评论或更新状态前必须先给出草稿并等待写前二次确认。",
+      starters: [
+        "梳理我当前在 TAPD 名下的高优缺陷，并对照 Redmine 客户 SLA 工单给出今日修复优先级排序",
+        "排查当前打开的客户白金 SLA 工单与 TAPD 内核缺陷的关联关系及阻塞点",
+        "总结本周研发缺陷处置进度与待跨部门协同的客户工单，更新到右侧 AI 看板",
+      ],
+      workbench: {
+        panes: [
+          {
+            id: "rd-sla-main",
+            type: "panel",
+            title: "研发与 SLA 联合指挥台",
+            widgets: [
+              {
+                type: "metric",
+                width: "half",
+                title: "我的 TAPD 待处理缺陷",
+                source: { connection: "tapd-prod", tool: "list_bugs", args: { assigned_to_me: true, limit: 50 } },
+                field: "count",
+                format: "number",
+              },
+              {
+                type: "metric",
+                width: "half",
+                title: "可见 OA / 客户 SLA 工单",
+                source: { connection: "legacy-oa", tool: "list_issues", args: { status_id: "open", limit: 50 } },
+                field: "total_count",
+                format: "number",
+              },
+              {
+                type: "table",
+                width: "full",
+                title: "TAPD 实时缺陷列表（本人名下）",
+                source: { connection: "tapd-prod", tool: "list_bugs", args: { assigned_to_me: true, limit: 20 } },
+                rows: "bugs",
+                columns: [
+                  { field: "id", title: "缺陷 ID" },
+                  { field: "title", title: "缺陷标题" },
+                  { field: "severity", title: "严重程度", format: "status" },
+                  { field: "status", title: "状态", format: "status" },
+                  { field: "current_owner", title: "当前处理人" },
+                  { field: "modified", title: "更新时间" },
+                ],
+                detail: [
+                  { field: "module", title: "所属模块" },
+                  { field: "priority", title: "优先级" },
+                  { field: "reporter", title: "创建人" },
+                  { field: "description", title: "缺陷摘要" },
+                ],
+                row_actions: [
+                  {
+                    label: "AI 溯源排障",
+                    prompt: "请调用 tapd-prod.get_bug 查看缺陷 {{row.id}}（{{row.title}}）完整上下文，并核对 legacy-oa 是否存在关联客户 SLA 工单，给出根因分析与处置建议。",
+                  },
+                  {
+                    label: "草拟四段式回复",
+                    prompt: "针对 TAPD 缺陷 {{row.id}}（{{row.title}}），请先读取详情并按【问题原因 / 解决思路 / 影响模块 / 回归注意】起草评论，待我确认后再回写 TAPD。",
+                  },
+                ],
+              },
+              {
+                type: "table",
+                width: "full",
+                title: "Redmine 客户 SLA 与协作工单",
+                source: { connection: "legacy-oa", tool: "list_issues", args: { status_id: "open", limit: 20 } },
+                rows: "issues",
+                columns: [
+                  { field: "id", title: "工单 #" },
+                  { field: "project.name", title: "所属项目" },
+                  { field: "subject", title: "工单主题" },
+                  { field: "priority.name", title: "优先级", format: "status" },
+                  { field: "status.name", title: "状态", format: "status" },
+                  { field: "updated_on", title: "更新时间" },
+                ],
+                detail: [
+                  { field: "author.name", title: "发起人" },
+                  { field: "assigned_to.name", title: "负责人" },
+                  { field: "description", title: "工单说明" },
+                ],
+                row_actions: [
+                  {
+                    label: "关联研发缺陷",
+                    prompt: "请分析 Redmine 工单 #{{row.id}}（{{row.subject}}），在 TAPD 中检索关联缺陷并给出客户侧响应与研发排期建议。",
+                  },
+                ],
+              },
+              {
+                type: "actions",
+                width: "half",
+                title: "高频研运联动",
+                actions: [
+                  {
+                    label: "生成今日排障优先级",
+                    prompt: "综合我在 TAPD 名下的缺陷和 Redmine 打开的客户 SLA 工单，按客户 SLA 等级与严重程度排出今日 TOP5 处理顺序并写入 AI 看板。",
+                  },
+                  {
+                    label: "核验双系统身份对齐",
+                    prompt: "分别调用 tapd-prod.whoami 和 legacy-oa.whoami 核验我当前的实名身份对齐状态。",
+                  },
+                ],
+              },
+              { type: "board", width: "half", title: "AI 协同处置看板" },
+            ],
+          },
+        ],
+      },
+    },
+  },
+  "finance-guard": {
+    slug: "finance-guard",
+    spec: {
+      title: "业财风控与预算预警工作台",
+      description: "基于官方内置 Odoo ERP 连接器的业财协同驾驶舱：按员工实时部门自动执行行级数据隔离，实时监控 85% 预算预警红线、逾期应收账款与差旅报销合规预审。",
+      icon: "📊",
+      launch: "dedicated",
+      web: true,
+      connections: ["odoo-finance-erp"],
+      persona:
+        "你是企业业财风控与预算合规助手。所有查询严格遵循当前员工所属部门的行级权限隔离，绝不越权窥探其他部门财务数据。分析预算时重点标注触达 85% 预警红线的科目；受理差旅报销前必须核对 2026 差旅住宿上限标准与部门预算水位，再在员工确认后提交 Odoo 草稿。",
+      starters: [
+        "汇总我所在部门当前所有未结应收账款与逾期风险，并列出催收优先级",
+        "检查本部门各项预算执行率，哪些科目已经触发 85% 预警红线？",
+        "我要提交一笔南京出差 3 晚、每晚 680 元住宿的报销单，请先按公司制度与部门预算做合规预审",
+      ],
+      workbench: {
+        panes: [
+          {
+            id: "finance-main",
+            type: "panel",
+            title: "业财风控与预算驾驶舱",
+            widgets: [
+              {
+                type: "metric",
+                width: "third",
+                title: "本部门未结应收总额（万元）",
+                source: { connection: "odoo-finance-erp", tool: "query_receivables", args: { overdue_only: false } },
+                field: "total_residual_wan",
+                format: "number",
+              },
+              {
+                type: "metric",
+                width: "third",
+                title: "逾期 90 天+ 风险单数",
+                source: { connection: "odoo-finance-erp", tool: "query_receivables", args: { overdue_only: true, min_overdue_days: 90 } },
+                field: "count",
+                format: "number",
+              },
+              {
+                type: "metric",
+                width: "third",
+                title: "纳管预算科目数",
+                source: { connection: "odoo-finance-erp", tool: "query_budgets", args: {} },
+                field: "count",
+                format: "number",
+              },
+              {
+                type: "chart",
+                width: "full",
+                title: "部门预算额度 vs 已执行（万元）",
+                chart: "bar",
+                source: { connection: "odoo-finance-erp", tool: "query_budgets", args: {} },
+                rows: "budgets",
+                x: "category",
+                y: [
+                  { field: "budget_wan", title: "年度预算(万)", format: "number" },
+                  { field: "used_wan", title: "已执行(万)", format: "number" },
+                ],
+              },
+              {
+                type: "table",
+                width: "full",
+                title: "部门预算执行与 85% 红线监控",
+                source: { connection: "odoo-finance-erp", tool: "query_budgets", args: {} },
+                rows: "budgets",
+                columns: [
+                  { field: "code", title: "预算编码" },
+                  { field: "name", title: "预算科目" },
+                  { field: "department", title: "所属部门" },
+                  { field: "budget_wan", title: "年度预算(万)", format: "number" },
+                  { field: "used_wan", title: "已执行(万)", format: "number" },
+                  { field: "usage_pct", title: "执行率(%)", format: "number" },
+                ],
+                row_actions: [
+                  {
+                    label: "红线合规诊断",
+                    prompt: "请分析预算科目 {{row.name}}（编码 {{row.code}}，执行率 {{row.usage_pct}}%）的支出风险，对照 85% 预算预警红线给出审批加签与控费建议。",
+                  },
+                ],
+              },
+              {
+                type: "table",
+                width: "full",
+                title: "应收账款与逾期催收台账（部门隔离）",
+                source: { connection: "odoo-finance-erp", tool: "query_receivables", args: { overdue_only: true } },
+                rows: "rows",
+                columns: [
+                  { field: "invoice_no", title: "发票号" },
+                  { field: "customer_name", title: "客户名称" },
+                  { field: "contract_no", title: "合同编号" },
+                  { field: "amount_residual_wan", title: "未收金额(万)", format: "number" },
+                  { field: "overdue_days", title: "逾期天数", format: "number" },
+                  { field: "invoice_date_due", title: "到期日" },
+                ],
+                detail: [
+                  { field: "department", title: "归属部门" },
+                  { field: "customer_short", title: "客户简称" },
+                  { field: "payment_state", title: "收款状态" },
+                ],
+                row_actions: [
+                  {
+                    label: "生成催收方案",
+                    prompt: "针对客户 {{row.customer_name}} 逾期 {{row.overdue_days}} 天的未结应收 {{row.invoice_no}}（合同 {{row.contract_no}}，未收 {{row.amount_residual_wan}} 万元），请结合合同履约情况起草分级催收函与内部预警摘要。",
+                  },
+                ],
+              },
+              {
+                type: "form",
+                width: "half",
+                title: "差旅报销合规预审与草稿提报",
+                fields: [
+                  { name: "city", label: "出差城市", kind: "select", required: true, options: ["北京", "上海", "深圳", "南京", "杭州", "苏州", "成都", "武汉"] },
+                  { name: "nights", label: "住宿晚数", kind: "number", required: true },
+                  { name: "hotel_nightly_yuan", label: "每晚住宿费（元）", kind: "number", required: true },
+                  { name: "oa_travel_no", label: "OA 出差单号", kind: "text" },
+                  { name: "reason", label: "出差事由", kind: "text" },
+                ],
+                submit: {
+                  label: "AI 合规预审提报",
+                  prompt: "请为我合规预审并在我确认后提交 Odoo 差旅报销草稿：出差城市 {{form.city}}，住宿 {{form.nights}} 晚，每晚 {{form.hotel_nightly_yuan}} 元，OA单号 {{form.oa_travel_no}}，事由 {{form.reason}}。请先核对 2026 差旅住宿上限与本部门 85% 预算红线，再触发写操作二次确认。",
+                },
+              },
+              { type: "board", width: "half", title: "业财合规分析看板" },
+            ],
+          },
+        ],
+      },
+    },
+  },
+};
+
 function emptySpec(kind: AssetKind): AssetSpec {
   switch (kind) {
     case "skill":
@@ -500,8 +751,8 @@ function AssetEditor({ forceKind, tabs }: { forceKind?: AssetKind; tabs?: ReactN
   const dedicatedLink = !editing && kind === "app" && params.get("entry") === "expert";
   const canManage = kind === "connection" ? can("connections.manage") : can("plugins.manage");
   const initialConnType = !editing && kind === "connection" ? params.get("type") : null;
-  const presetKey = !editing && kind === "connection" ? (params.get("preset") ?? "") : "";
-  const presetCfg = presetKey ? CONNECTION_PRESETS[presetKey] : undefined;
+  const presetKey = !editing ? (params.get("preset") ?? "") : "";
+  const presetCfg = presetKey ? (kind === "connection" ? CONNECTION_PRESETS[presetKey] : kind === "app" ? APP_PRESETS[presetKey] : undefined) : undefined;
   const buildNewSpec = (): AssetSpec => ({
     ...emptySpec(kind),
     ...(dedicatedLink ? { launch: "dedicated" as const } : {}),
@@ -512,7 +763,7 @@ function AssetEditor({ forceKind, tabs }: { forceKind?: AssetKind; tabs?: ReactN
   });
   const [spec, setSpec] = useState<AssetSpec>(buildNewSpec);
   // 工作台在编辑框里是 JSON 文字，提交时再解析
-  const [wbText, setWbText] = useState("");
+  const [wbText, setWbText] = useState(() => workbenchText(presetCfg?.spec.workbench));
   const [tablesText, setTablesText] = useState("");
   const [slug, setSlug] = useState(() => presetCfg?.slug ?? "");
   // 员工新建默认「自己用」：保存就能在自己的 Agent 终端里打开，想分享再改范围
@@ -548,7 +799,7 @@ function AssetEditor({ forceKind, tabs }: { forceKind?: AssetKind; tabs?: ReactN
       setSlug(draft.data.slug);
     } else if (!editing && !fromId) {
       setSpec(buildNewSpec());
-      setWbText("");
+      setWbText(workbenchText(presetCfg?.spec.workbench));
       setTablesText("");
       if (presetCfg?.slug) setSlug(presetCfg.slug);
     }

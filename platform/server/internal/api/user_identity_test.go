@@ -50,7 +50,8 @@ func TestPerUserIdentity(t *testing.T) {
 	key := make([]byte, 32)
 	_, _ = rand.Read(key)
 	box, _ := secret.NewBox(key)
-	srv := api.New(st, box, api.Options{DataDir: t.TempDir(), EEKeyDelay: 200 * time.Millisecond}, slog.New(slog.NewTextHandler(io.Discard, nil)))
+	const eeRotateDelay = 2 * time.Second
+	srv := api.New(st, box, api.Options{DataDir: t.TempDir(), EEKeyDelay: eeRotateDelay}, slog.New(slog.NewTextHandler(io.Discard, nil)))
 	ts := httptest.NewServer(srv.Handler())
 	defer ts.Close()
 	verifier := eeVerifier{issuer: ts.URL}
@@ -242,6 +243,7 @@ func TestPerUserIdentity(t *testing.T) {
 	code, body = alice.do("POST", "/api/admin/ee-jwt/rotate", nil, nil)
 	expect(t, "员工不能轮换密钥", code, 403, body)
 	oldKid := func(tok string) string { return strings.Split(tok, ".")[0] }
+	rotateStarted := time.Now()
 	code, body = admin.do("POST", "/api/admin/ee-jwt/rotate", nil, nil)
 	expect(t, "轮换密钥", code, 200, body)
 	type keyInfo struct {
@@ -272,7 +274,9 @@ func TestPerUserIdentity(t *testing.T) {
 		t.Fatalf("排队中的钥匙只应有一把：%s", body)
 	}
 	// 到时间后换用新钥匙；轮换前签的令牌在宽限期内照样能验
-	time.Sleep(300 * time.Millisecond)
+	if wait := eeRotateDelay + 200*time.Millisecond - time.Since(rotateStarted); wait > 0 {
+		time.Sleep(wait)
+	}
 	whoami("bob")
 	if oldKid(lastToken.Load().(string)) == oldKid(bobToken.(string)) {
 		t.Fatal("到时间后应换用新钥匙签名（kid 应变）")

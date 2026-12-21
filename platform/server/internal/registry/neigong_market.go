@@ -36,6 +36,9 @@ var embeddedLegacyProbeTarball []byte
 //go:embed official_remote_ssh.tgz
 var embeddedRemoteSSHTarball []byte
 
+//go:embed official_data_app.tgz
+var embeddedDataAppTarball []byte
+
 const (
 	// OfficialLegacyProbeName 为服务端内嵌的 L3 官方老系统勘测插件包名。
 	OfficialLegacyProbeName = "@dsh-neigong/legacy-probe"
@@ -45,15 +48,22 @@ const (
 	OfficialRemoteSSHName = "@dsh-neigong/remote-ssh"
 	// OfficialRemoteSSHVersion 为服务端内嵌的 L3 官方远程 SSH 工作区插件版本。
 	OfficialRemoteSSHVersion = "0.1.0"
+	// OfficialDataAppName 为服务端内嵌的 L1 官方智能问数台原生应用插件包名（纯标准 MCP 驱动，零外部依赖）。
+	OfficialDataAppName = "@dsh-neigong/data-app"
+	// OfficialDataAppVersion 为服务端内嵌的 L1 官方智能问数台原生应用插件版本。
+	OfficialDataAppVersion = "0.2.1"
 )
 
-// EmbeddedOfficialTarball 返回服务端随二进制内嵌的 L3 官方插件 tarball（纯离线可用，不依赖外网 npm）。
+// EmbeddedOfficialTarball 返回服务端随二进制内嵌的官方插件 tarball（纯离线可用，不依赖外网 npm）。
 func EmbeddedOfficialTarball(name, version string) ([]byte, string, bool) {
 	if name == OfficialLegacyProbeName && (version == "" || version == OfficialLegacyProbeVersion) {
 		return embeddedLegacyProbeTarball, OfficialLegacyProbeVersion, true
 	}
 	if name == OfficialRemoteSSHName && (version == "" || version == OfficialRemoteSSHVersion) {
 		return embeddedRemoteSSHTarball, OfficialRemoteSSHVersion, true
+	}
+	if name == OfficialDataAppName && (version == "" || version == OfficialDataAppVersion) {
+		return embeddedDataAppTarball, OfficialDataAppVersion, true
 	}
 	return nil, "", false
 }

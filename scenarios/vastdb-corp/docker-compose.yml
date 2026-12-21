@@ -1,0 +1,127 @@
+name: vastdb-corp-poc
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: dsh-poc-vastdb-pg
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${VAST_PG_PASSWORD:-vastdb_poc_pg}"
+      POSTGRES_DB: postgres
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:${VAST_PG_PORT:-15439}:5432"
+    volumes:
+      - vastdb_poc_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks:
+      - vastdb_poc_net
+
+  db-init:
+    image: postgres:17-alpine
+    container_name: dsh-poc-vastdb-db-init
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: "${VAST_PG_PASSWORD:-vastdb_poc_pg}"
+      PGDATABASE: postgres
+    command:
+      - sh
+      - -ec
+      - |
+        role_exists=$$(psql -tAc "SELECT 1 FROM pg_roles WHERE rolname = 'odoo'")
+        if [ "$$role_exists" != "1" ]; then
+          psql -v ON_ERROR_STOP=1 -c "CREATE ROLE odoo WITH LOGIN PASSWORD '$${PGPASSWORD}' CREATEDB;"
+        else
+          psql -v ON_ERROR_STOP=1 -c "ALTER ROLE odoo WITH LOGIN PASSWORD '$${PGPASSWORD}' CREATEDB;"
+        fi
+        for db in vast_neigong vast_data vast_hr vast_odoo vast_oa; do
+          exists=$$(psql -tAc "SELECT 1 FROM pg_database WHERE datname = '$$db'")
+          if [ "$$exists" != "1" ]; then
+            psql -v ON_ERROR_STOP=1 -c "CREATE DATABASE \"$$db\" ENCODING 'UTF8';"
+          fi
+        done
+        psql -v ON_ERROR_STOP=1 -c "ALTER DATABASE vast_odoo OWNER TO odoo;"
+    networks:
+      - vastdb_poc_net
+
+  odoo:
+    image: odoo:17.0
+    container_name: dsh-poc-vastdb-odoo
+    depends_on:
+      postgres:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${VAST_ODOO_PORT:-18069}:8069"
+    environment:
+      HOST: postgres
+      PORT: "5432"
+      USER: odoo
+      PASSWORD: "${VAST_PG_PASSWORD:-vastdb_poc_pg}"
+      TZ: Asia/Shanghai
+    command:
+      - odoo
+      - "--db_host=postgres"
+      - "--db_port=5432"
+      - "--db_user=odoo"
+      - "--db_password=${VAST_PG_PASSWORD:-vastdb_poc_pg}"
+      - "--db-filter=^vast_odoo$$"
+      - "--without-demo=all"
+    volumes:
+      - vastdb_poc_odoo_data:/var/lib/odoo
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import socket; s=socket.create_connection(('127.0.0.1',8069),2); s.close()\""]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+    networks:
+      - vastdb_poc_net
+
+  redmine-oa:
+    image: redmine:6-alpine
+    container_name: dsh-poc-vastdb-oa
+    depends_on:
+      postgres:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${VAST_OA_PORT:-18083}:3000"
+    environment:
+      REDMINE_DB_POSTGRES: postgres
+      REDMINE_DB_PORT: "5432"
+      REDMINE_DB_USERNAME: postgres
+      REDMINE_DB_PASSWORD: "${VAST_PG_PASSWORD:-vastdb_poc_pg}"
+      REDMINE_DB_DATABASE: vast_oa
+      REDMINE_SECRET_KEY_BASE: "${REDMINE_SECRET_KEY_BASE:-vastdb-corp-oa-secret-key-base-2026}"
+      SECRET_KEY_BASE: "${REDMINE_SECRET_KEY_BASE:-vastdb-corp-oa-secret-key-base-2026}"
+      TZ: Asia/Shanghai
+    volumes:
+      - vastdb_poc_oa_files:/usr/src/redmine/files
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/login >/dev/null 2>&1 || exit 1"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+    networks:
+      - vastdb_poc_net
+
+volumes:
+  vastdb_poc_pg_data:
+  vastdb_poc_odoo_data:
+  vastdb_poc_oa_files:
+
+networks:
+  vastdb_poc_net:
+    driver: bridge

@@ -89,12 +89,20 @@ type builtinAdapterEntry struct {
 // builtinAdaptersHandler mounts the official Go enterprise adapters in-process under
 // /builtin-adapters/<slug>/ so single-binary deployments require zero extra adapter daemons.
 func (s *Server) builtinAdaptersHandler() http.Handler {
+	upstreamTransport := http.DefaultTransport
+	if s.upstream != nil && s.upstream.Transport != nil {
+		upstreamTransport = s.upstream.Transport
+	}
 	sdkOpts := sdk.Options{
 		EntEEURL: builtinJWKSBaseURL,
 		HTTP: &http.Client{
 			Timeout:   25 * time.Second,
-			Transport: &builtinJWKSTransport{s: s, base: http.DefaultTransport},
+			Transport: &builtinJWKSTransport{s: s, base: upstreamTransport},
 		},
+	}
+	odooHC := &http.Client{
+		Timeout:   20 * time.Second,
+		Transport: upstreamTransport,
 	}
 
 	entries := []builtinAdapterEntry{
@@ -114,7 +122,7 @@ func (s *Server) builtinAdaptersHandler() http.Handler {
 			Slug:        "odoo-erp",
 			ExtensionID: "official/odoo-erp",
 			Mode:        "shared",
-			Handler:     odooadapter.Build("official/odoo-erp", sdkOpts, nil).Handler(),
+			Handler:     odooadapter.Build("official/odoo-erp", sdkOpts, odooHC).Handler(),
 		},
 		{
 			Slug:        "redmine",

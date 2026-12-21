@@ -208,7 +208,7 @@ export default function AdminConnections() {
                     {existing && <span className="truncate font-mono text-[11px] text-neutral-500">{existing.slug}</span>}
                   </div>
                   <div className="flex items-center gap-1.5">
-                    {existing && (
+                    {existing && item.kind === "builtin" && (
                       <Link
                         to={assetPath(existing.id)}
                         className="rounded px-2 py-1 text-xs font-medium text-brand-700 hover:bg-brand-50"

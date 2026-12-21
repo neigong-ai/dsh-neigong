@@ -149,9 +149,7 @@ function AppRoutes() {
         path="a/:slug"
         element={
           <RequireAuth>
-            <RequireConsoleAdmin>
-              <WebApp />
-            </RequireConsoleAdmin>
+            <WebApp />
           </RequireAuth>
         }
       />

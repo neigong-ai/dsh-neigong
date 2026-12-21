@@ -72,6 +72,10 @@ jobs:
         run: |
           (cd extensions/sdk-go && go vet ./... && go test ./...)
           (cd extensions/official/ee-jwt-adapter && go vet ./... && go test ./...)
+          (cd extensions/official/tapd-adapter && go vet ./... && go test ./...)
+          (cd extensions/official/odoo-erp-adapter && go vet ./... && go test ./...)
+          (cd extensions/official/redmine-adapter && go vet ./... && go test ./...)
+          (cd extensions/official/data-app && npm test)
           (cd extensions/examples/demo-extension && go vet ./... && go test ./...)
 
   client:

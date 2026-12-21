@@ -444,3 +444,60 @@ test('client.js registers native DSH chat commandview, turnTail, composer pill, 
   assert.equal(registeredRightTabs.length, 1)
   assert.equal(registeredRightTabs[0].kind, 'ent-data-studio')
 })
+
+test('readJsonBody decodes multi-byte UTF-8 Chinese JSON across 1-byte TCP chunks without corruption', async () => {
+  const routes = new Map()
+  const tools = createMockTools([
+    {
+      name: 'mcp__ent__biz_data__ask_hybrid',
+      description: '混合问答',
+      execute: async (args) => ({
+        isError: false,
+        content: [{ type: 'text', text: `回答：${args.question}` }],
+        structuredContent: { mode: 'hybrid', content: `回答：${args.question}` },
+      }),
+    },
+  ])
+  apply({
+    inject(deps, fn) {
+      if (deps.includes('tools')) fn({ tools })
+      if (deps.includes('webServer')) {
+        fn({
+          webServer: {
+            register(def) {
+              routes.set(def.path, def)
+              return () => routes.delete(def.path)
+            },
+          },
+        })
+      }
+    },
+  }, {})
+
+  const question = '华东大区已确认营收排名如何？预算红线是多少？'
+  const payload = Buffer.from(JSON.stringify({ question }), 'utf8')
+  const listeners = {}
+  const req = {
+    method: 'POST',
+    url: '/ent-data/ask',
+    headers: { 'content-type': 'application/json' },
+    on(ev, fn) { listeners[ev] = fn },
+  }
+  let doneResolve
+  const done = new Promise((r) => { doneResolve = r })
+  let status = 200
+  const res = {
+    writeHead(code) { status = code },
+    end(body) { doneResolve({ status, json: JSON.parse(String(body || '{}')) }) },
+  }
+  const pending = routes.get('/ent-data/ask').handler(req, res)
+  for (let i = 0; i < payload.length; i += 1) {
+    listeners.data(payload.subarray(i, i + 1))
+  }
+  listeners.end()
+  await pending
+  const splitRes = await done
+  assert.equal(splitRes.status, 200)
+  assert.equal(splitRes.json.question, question)
+  assert.equal(splitRes.json.content, `回答：${question}`)
+})

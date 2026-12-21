@@ -9,7 +9,7 @@
     "en": "Enterprise-curated DSH plugin & industry starter-pack registry: filtered from the public DSH ecosystem, statically scanned on real tarballs, SHA-256 pinned, and grouped by industry."
   },
   "metadata": {
-    "generatedAt": "2026-12-06T15:28:25.047Z",
+    "generatedAt": "2026-12-21T09:39:09.469Z",
     "upstreamSource": "https://dshmarket.com/index.json",
     "upstreamTotal": 7739,
     "curatedTotal": 42,
@@ -113,9 +113,9 @@
             "zh": "内功台官方 L1 严选原生智能问数应用（随镜像内嵌、零运行期外部依赖、纯离线可用）：通过标准 Streamable HTTP MCP 与独立部署的 NeiGong-Data 协同，复用内功台 ee_jwt 实名保权、行级安全（RLS）与企业审批审计链路。",
             "en": "First-party L1 curated Data Studio app (embedded, zero runtime dependencies, offline-ready): integrates with standalone NeiGong-Data via standard Streamable HTTP MCP while reusing DSH Neigong ee_jwt identity, SQL-level RLS, and audit controls."
           },
-          "sha256": "e808af23b48d4c9c8175add2935192d84a436a8e86e9077b708bfb0853389fa0",
-          "tarballSizeBytes": 36536,
-          "auditedAt": "2026-12-17T04:46:42.068Z",
+          "sha256": "31db93713eb67de4fbd4f4f12463b99bfcd504d87f34d0919eb935925c986f06",
+          "tarballSizeBytes": 36647,
+          "auditedAt": "2026-12-21T09:39:09.469Z",
           "scanSummary": {
             "installScripts": 0,
             "secrets": 0,
@@ -126,8 +126,8 @@
       },
       "versions": [
         {
-          "version": "0.2.0",
-          "publishTimestamp": 1797482802,
+          "version": "0.2.1",
+          "publishTimestamp": 1797845949,
           "source": {
             "type": "npm"
           },
@@ -135,7 +135,7 @@
             "dsh": ">=0.2.1-0 <0.3.0-0",
             "node": ">=20.0.0"
           },
-          "integritySha256": "e808af23b48d4c9c8175add2935192d84a436a8e86e9077b708bfb0853389fa0"
+          "integritySha256": "31db93713eb67de4fbd4f4f12463b99bfcd504d87f34d0919eb935925c986f06"
         }
       ]
     },

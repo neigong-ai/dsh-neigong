@@ -172,6 +172,7 @@ func isEmployeeAuthNext(next string) bool {
 	}
 	return path == "/device" || strings.HasPrefix(path, "/confirm/") ||
 		path == "/credentials" || strings.HasPrefix(path, "/credentials/") ||
+		(strings.HasPrefix(path, "/a/") && slugRe.MatchString(strings.TrimPrefix(path, "/a/"))) ||
 		path == "/api/oauth/callback"
 }
 

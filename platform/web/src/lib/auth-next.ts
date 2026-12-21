@@ -22,6 +22,7 @@ export function isEmployeeAuthNext(next: string): boolean {
     path.startsWith("/confirm/") ||
     path === "/credentials" ||
     path.startsWith("/credentials/") ||
+    /^\/a\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path) ||
     path === "/api/oauth/callback"
   );
 }

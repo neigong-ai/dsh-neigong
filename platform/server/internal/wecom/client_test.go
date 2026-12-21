@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 )
 
@@ -120,5 +121,58 @@ func TestDirectoryFullAndSimpleFallback(t *testing.T) {
 	}
 	if strings.Contains(err.Error(), "SUPER_SECRET_SHOULD_NOT_LEAK") {
 		t.Fatalf("corpsecret leaked in error: %v", err)
+	}
+}
+
+func TestAccessTokenCachedAcrossUserStateCalls(t *testing.T) {
+	var tokenFetches atomic.Int32
+	var forceExpired atomic.Bool
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/cgi-bin/gettoken":
+			n := tokenFetches.Add(1)
+			tok := "tok_v1"
+			if n > 1 {
+				tok = "tok_v2"
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"errcode": 0, "errmsg": "ok", "access_token": tok, "expires_in": 7200})
+		case "/cgi-bin/department/list":
+			_ = json.NewEncoder(w).Encode(map[string]any{"errcode": 0, "department": []map[string]any{{"id": 1, "name": "研发部", "parentid": 0}}})
+		case "/cgi-bin/user/list":
+			_ = json.NewEncoder(w).Encode(map[string]any{"errcode": 0, "userlist": []map[string]any{{"userid": "u1", "name": "张三", "department": []int{1}, "status": 1}}})
+		case "/cgi-bin/user/get":
+			if forceExpired.Load() && r.URL.Query().Get("access_token") == "tok_v1" {
+				_ = json.NewEncoder(w).Encode(map[string]any{"errcode": CodeExpiredToken, "errmsg": "access_token expired"})
+				return
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"errcode": 0, "userid": r.URL.Query().Get("userid"), "status": 1, "enable": 1})
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	cl := NewClient(srv.URL, "ww_corp_1", "sec_1", srv.Client())
+	if _, err := cl.Directory(context.Background(), 0); err != nil {
+		t.Fatalf("Directory failed: %v", err)
+	}
+	for i := 0; i < 10; i++ {
+		st, err := cl.UserState(context.Background(), "u1")
+		if err != nil || st != UserActive {
+			t.Fatalf("UserState[%d] failed: st=%v err=%v", i, st, err)
+		}
+	}
+	if got := tokenFetches.Load(); got != 1 {
+		t.Fatalf("expected exactly 1 /cgi-bin/gettoken call across Directory + 10 UserState calls, got %d", got)
+	}
+
+	// Simulate WeCom returning 42001 expired token -> must auto-invalidate and refresh once
+	forceExpired.Store(true)
+	st, err := cl.UserState(context.Background(), "u1")
+	if err != nil || st != UserActive {
+		t.Fatalf("UserState after 42001 refresh failed: st=%v err=%v", st, err)
+	}
+	if got := tokenFetches.Load(); got != 2 {
+		t.Fatalf("expected token refresh count=2 after 42001, got %d", got)
 	}
 }

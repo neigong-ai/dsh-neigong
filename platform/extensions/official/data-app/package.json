@@ -1,6 +1,6 @@
 {
   "name": "@dsh-neigong/data-app",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "内功台智能问数与知识库原生应用：纯标准 MCP 驱动，自动发现已接入内功台的独立 NeiGong-Data 服务，原生融合对话内交互图表、ee_jwt 行级安全（RLS）可视徽章、只读 SQL 核验、反馈调优飞轮、数据地图与制度溯源工作台。",
   "license": "Apache-2.0",
   "author": "DSH Neigong",

@@ -42,19 +42,24 @@ function sendJson(res, status, payload) {
 
 function readJsonBody(req, limit = MAX_HTTP_BODY) {
   return new Promise((resolve) => {
-    let raw = ''
+    const chunks = []
+    let totalBytes = 0
     let overflow = false
     req.on('data', (chunk) => {
       if (overflow) return
-      raw += chunk
-      if (raw.length > limit) {
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk), 'utf8')
+      totalBytes += buf.byteLength
+      if (totalBytes > limit) {
         overflow = true
-        raw = ''
+        chunks.length = 0
+        return
       }
+      chunks.push(buf)
     })
     req.on('end', () => {
       if (overflow) return resolve({ __invalid: '请求体过大' })
       try {
+        const raw = chunks.length > 0 ? Buffer.concat(chunks).toString('utf8') : ''
         resolve(JSON.parse(raw === '' ? '{}' : raw))
       } catch {
         resolve({ __invalid: 'JSON 格式错误' })

@@ -51,7 +51,7 @@ const (
 	// OfficialDataAppName 为服务端内嵌的 L1 官方智能问数台原生应用插件包名（纯标准 MCP 驱动，零外部依赖）。
 	OfficialDataAppName = "@dsh-neigong/data-app"
 	// OfficialDataAppVersion 为服务端内嵌的 L1 官方智能问数台原生应用插件版本。
-	OfficialDataAppVersion = "0.2.0"
+	OfficialDataAppVersion = "0.2.1"
 )
 
 // EmbeddedOfficialTarball 返回服务端随二进制内嵌的官方插件 tarball（纯离线可用，不依赖外网 npm）。

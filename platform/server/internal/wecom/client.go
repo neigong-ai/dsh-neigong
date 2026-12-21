@@ -12,6 +12,8 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"sync"
+	"time"
 )
 
 const (
@@ -21,6 +23,8 @@ const (
 
 // 企业微信通讯录接口常见错误码。
 const (
+	CodeInvalidToken   = 40014 // access_token 无效
+	CodeExpiredToken   = 42001 // access_token 已过期
 	CodeNoAPIAuth      = 48002 // API 接口无权限调用（如仅授权基础列表、未授权成员详情）
 	CodeNoDeptAuth     = 60011 // 无部门/成员访问权限（超出应用可见范围）
 	CodeUserIDNotFound = 60111 // userid 不存在
@@ -31,6 +35,11 @@ type Client struct {
 	BaseURL    string
 	CorpID     string
 	CorpSecret string
+
+	mu           sync.Mutex
+	cachedToken  string
+	tokenExpires time.Time
+	now          func() time.Time
 }
 
 func NewClient(baseURL, corpID, corpSecret string, hc *http.Client) *Client {
@@ -46,7 +55,28 @@ func NewClient(baseURL, corpID, corpSecret string, hc *http.Client) *Client {
 		BaseURL:    base,
 		CorpID:     strings.TrimSpace(corpID),
 		CorpSecret: strings.TrimSpace(corpSecret),
+		now:        time.Now,
 	}
+}
+
+func (c *Client) clock() time.Time {
+	if c.now != nil {
+		return c.now()
+	}
+	return time.Now()
+}
+
+// InvalidateToken 清空本地缓存的 access_token，促使下次调用重新拉取。
+func (c *Client) InvalidateToken() {
+	c.mu.Lock()
+	c.cachedToken = ""
+	c.tokenExpires = time.Time{}
+	c.mu.Unlock()
+}
+
+func isTokenError(err error) bool {
+	var apiErr *APIError
+	return errors.As(err, &apiErr) && (apiErr.Code == CodeInvalidToken || apiErr.Code == CodeExpiredToken)
 }
 
 type APIError struct {
@@ -200,6 +230,12 @@ func (c *Client) AccessToken(ctx context.Context) (string, error) {
 	if c.CorpID == "" || c.CorpSecret == "" {
 		return "", errors.New("企业微信 CorpID 与 Secret 不能为空")
 	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	now := c.clock()
+	if c.cachedToken != "" && now.Before(c.tokenExpires) {
+		return c.cachedToken, nil
+	}
 	q := url.Values{}
 	q.Set("corpid", c.CorpID)
 	q.Set("corpsecret", c.CorpSecret)
@@ -214,6 +250,17 @@ func (c *Client) AccessToken(ctx context.Context) (string, error) {
 	if token == "" {
 		return "", errors.New("企业微信未返回 access_token")
 	}
+	ttl := time.Duration(out.ExpiresIn) * time.Second
+	if ttl <= 0 {
+		ttl = 7200 * time.Second
+	}
+	if ttl > 10*time.Minute {
+		ttl -= 5 * time.Minute
+	} else {
+		ttl /= 2
+	}
+	c.cachedToken = token
+	c.tokenExpires = c.clock().Add(ttl)
 	return token, nil
 }
 
@@ -285,6 +332,15 @@ func (c *Client) listUsers(ctx context.Context, token string, deptID int) ([]Use
 }
 
 func (c *Client) Directory(ctx context.Context, rootDeptID int) (*Directory, error) {
+	dir, err := c.directoryOnce(ctx, rootDeptID)
+	if isTokenError(err) {
+		c.InvalidateToken()
+		return c.directoryOnce(ctx, rootDeptID)
+	}
+	return dir, err
+}
+
+func (c *Client) directoryOnce(ctx context.Context, rootDeptID int) (*Directory, error) {
 	token, err := c.AccessToken(ctx)
 	if err != nil {
 		return nil, err
@@ -357,6 +413,15 @@ func (c *Client) UserState(ctx context.Context, userID string) (UserState, error
 	if userID == "" {
 		return UserUnknown, nil
 	}
+	st, err := c.userStateOnce(ctx, userID)
+	if isTokenError(err) {
+		c.InvalidateToken()
+		return c.userStateOnce(ctx, userID)
+	}
+	return st, err
+}
+
+func (c *Client) userStateOnce(ctx context.Context, userID string) (UserState, error) {
 	token, err := c.AccessToken(ctx)
 	if err != nil {
 		return UserUnknown, err

@@ -181,7 +181,7 @@ function readPids() {
 
 function writePids(pids) {
   fs.mkdirSync(RUNTIME_DIR, { recursive: true });
-  fs.writeFileSync(PIDS_FILE, JSON.stringify(pids, null, 2));
+  fs.writeFileSync(PIDS_FILE, JSON.stringify(pids, null, 2), { mode: 0o600 });
 }
 
 function isPidAlive(pid) {
@@ -1165,7 +1165,7 @@ async function cmdUp() {
     deptMap,
     im: imStatus,
   };
-  fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
+  fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2), { mode: 0o600 });
 
   console.log('\n✅ 瀚海数据股份有限公司（VastDB Tech）全真实企业系统 POC 环境已就绪！');
   console.log(`   - 内功台控制面 (DSH-Neigong) : ${URLS.dsh}  (管理员: zhanghan / ${COMPANY.adminPassword})`);

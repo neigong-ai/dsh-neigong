@@ -171,6 +171,23 @@ func TestWebApp(t *testing.T) {
 	expect(t, "范围外打不开", code, 404, body)
 	code, body = eve.do("POST", "/api/me/apps/web-app/source", map[string]any{"pane": "main", "widget": 0}, nil)
 	expect(t, "范围外不能取数", code, 404, body)
+
+	// 普通无管理/审核权限的一线员工通过 /api/auth/authorize-login 也可在浏览器打开可见范围内的网页版工作台，同时管理后台仍严格 403
+	code, body = admin.do("POST", "/api/admin/users", map[string]any{"username": "staff_carol", "password": "carol-password-1", "department": "研发部"}, nil)
+	expect(t, "建普通员工 staff_carol", code, 201, body)
+	carol := newClient(t, ts.URL)
+	code, body = carol.do("POST", "/api/auth/authorize-login", map[string]string{"username": "staff_carol", "password": "carol-password-1"}, map[string]string{"Origin": ts.URL})
+	expect(t, "普通员工 authorize-login", code, 200, body)
+	code, body = carol.do("GET", "/api/me/apps/web-app/web", nil, nil)
+	expect(t, "普通员工打开可见网页版应用", code, 200, body)
+	code, body = carol.do("POST", "/api/me/apps/web-app/source", map[string]any{"pane": "main", "widget": 0}, nil)
+	expect(t, "普通员工取网页版工作台只读数据源", code, 200, body)
+	code, body = carol.do("POST", "/api/apps/web-app/data/signups", map[string]any{"row": map[string]any{"session": "晚间"}}, nil)
+	expect(t, "普通员工提交自带表表单", code, 201, body)
+	code, body = carol.do("GET", "/api/me/apps/board-app/web", nil, nil)
+	expect(t, "普通员工打不开未开网页版的应用", code, 404, body)
+	code, body = carol.do("GET", "/api/admin/users", nil, nil)
+	expect(t, "普通员工仍不可访问管理后台", code, 403, body)
 }
 
 func assetIDBySlug(t *testing.T, c *client, slug string) int64 {

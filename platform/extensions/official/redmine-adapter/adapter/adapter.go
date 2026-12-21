@@ -44,10 +44,14 @@ func Build(id, mode string, cacheTTL time.Duration, opts sdk.Options) *sdk.Exten
 }
 
 func buildExtension(id, mode string, cacheTTL time.Duration, opts sdk.Options) *sdk.Extension {
+	upHC := &http.Client{Timeout: 15 * time.Second}
+	if opts.HTTP != nil && opts.HTTP.Transport != nil {
+		upHC.Transport = opts.HTTP.Transport
+	}
 	app := &adapterApp{
 		mode:     mode,
 		resolver: NewIdentityResolver(cacheTTL),
-		hc:       &http.Client{Timeout: 15 * time.Second},
+		hc:       upHC,
 	}
 
 	cred := &sdk.Credential{
@@ -377,6 +381,10 @@ func RunCLI(args []string) error {
 	id := fs.String("id", envOr("REDMINE_EXT_ID", ""), "扩展标识，默认 shared=official/redmine，user_secret=official/redmine-personal")
 	addr := fs.String("addr", envOr("EXTENSION_ADDR", ":9101"), "监听地址")
 	listenAlias := fs.String("listen", "", "监听地址别名（若指定则覆盖 -addr）")
+	issuer := fs.String("issuer", envOr("DSH_NEIGONG_ISSUER", ""), "可选，要求 ee_jwt 的签发方（iss）")
+	audience := fs.String("audience", envOr("REDMINE_AUDIENCE", ""), "可选，要求 ee_jwt 的受众（aud），默认与 -id 一致")
+	entURL := fs.String("ent-url", envOr("DSH_NEIGONG_URL", ""), "可选，dsh-neigong 地址（用于拉取 JWKS，默认取 DSH_NEIGONG_URL 或 -issuer）")
+	insecureDev := fs.Bool("insecure-dev", os.Getenv("DSH_NEIGONG_INSECURE") == "1", "仅本机开发使用：跳过 ee_jwt RS256 验签（生产严禁开启）")
 	cacheSec := fs.Int("identity-cache-seconds", 15, "Redmine 用户在职状态缓存秒数（0 表示每次实时核验）")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -397,8 +405,17 @@ func RunCLI(args []string) error {
 	if v := strings.TrimSpace(*listenAlias); v != "" {
 		listenAddr = v
 	}
-	ext := Build(extID, *mode, time.Duration(*cacheSec)*time.Second, sdk.Options{})
-	log.Printf("redmine-adapter (%s, mode=%s) listening on %s", extID, *mode, listenAddr)
+	jwksBase := strings.TrimSpace(*entURL)
+	if jwksBase == "" && strings.TrimSpace(*issuer) != "" {
+		jwksBase = strings.TrimSpace(*issuer)
+	}
+	ext := Build(extID, *mode, time.Duration(*cacheSec)*time.Second, sdk.Options{
+		EntEEURL: jwksBase,
+		Issuer:   strings.TrimSpace(*issuer),
+		Audience: strings.TrimSpace(*audience),
+		Insecure: *insecureDev,
+	})
+	log.Printf("redmine-adapter (%s, mode=%s, insecure_dev=%v) listening on %s", extID, *mode, *insecureDev, listenAddr)
 	return ext.ListenAndServe(listenAddr)
 }
 

@@ -11,10 +11,10 @@
 <p>
   <a href="README.md">简体中文</a> ·
   <strong>English</strong> ·
-  <a href="https://vibeinging.github.io/dsh-neigong/">Live Website</a> ·
+  <a href="https://neigong-ai.github.io/dsh-neigong/">Live Website</a> ·
   <a href="https://neigong.mediaprogram.cn">Live Sandbox</a> ·
   <a href="https://market.neigong.mediaprogram.cn">Curated Market</a> ·
-  <a href="https://github.com/vibeinging/dsh-neigong/releases/latest">Desktop App (Mac / Win)</a> ·
+  <a href="https://github.com/neigong-ai/dsh-neigong/releases/latest">Desktop App (Mac / Win)</a> ·
   <a href="#desktop-client-showroom-ready-from-minute-one">Desktop Showroom</a> ·
   <a href="#how-it-works-6-legacy-apis-to-a-live-ai-workbench-in-3-minutes">How It Works</a> ·
   <a href="#enterprise-security-data-stays-in-workflows-stay-governed">Security</a> ·
@@ -189,7 +189,7 @@ Deploy the standalone open-source **NeiGong-Data** NL2SQL & document intelligenc
 
 ## Company Scenarios: One Foundation, Every Industry
 
-One pluggable foundation adapts to each company's toughest **5-minute real-world pain point** (interactive video theater available on the [live website](https://vibeinging.github.io/dsh-neigong/)):
+One pluggable foundation adapts to each company's toughest **5-minute real-world pain point** (interactive video theater available on the [live website](https://neigong-ai.github.io/dsh-neigong/)):
 
 | Company Type | Core Pain Point | Live Scenario Demos (HD MP4) |
 | --- | --- | --- |
@@ -394,7 +394,7 @@ No preset remote servers and telemetry off by default—fully private from minut
 **Option A · Prebuilt Docker Compose (Recommended · 30s start, `linux/amd64` + `linux/arm64`)**
 
 ```bash
-curl -fsSL https://github.com/vibeinging/dsh-neigong/releases/latest/download/dsh-neigong-deploy-compose.tar.gz | tar xz
+curl -fsSL https://github.com/neigong-ai/dsh-neigong/releases/latest/download/dsh-neigong-deploy-compose.tar.gz | tar xz
 cd dsh-neigong-deploy && ./install.sh pg
 ```
 
@@ -402,10 +402,10 @@ Open `http://localhost:8080` and sign in with the printed `admin` password to co
 
 **Option B · Prebuilt Single Go Binary (Zero Runtime Dependencies, Air-Gap Ready)**
 
-Download directly from [GitHub Releases](https://github.com/vibeinging/dsh-neigong/releases/latest) (with `SHA256SUMS.txt`):
+Download directly from [GitHub Releases](https://github.com/neigong-ai/dsh-neigong/releases/latest) (with `SHA256SUMS.txt`):
 
 ```bash
-curl -fsSL https://github.com/vibeinging/dsh-neigong/releases/latest/download/dsh-neigong-linux-amd64.tar.gz | tar xz
+curl -fsSL https://github.com/neigong-ai/dsh-neigong/releases/latest/download/dsh-neigong-linux-amd64.tar.gz | tar xz
 export DSH_NEIGONG_DSN='postgres://dsh_ent:password@127.0.0.1:5432/dsh_ent?sslmode=disable'
 export DSH_NEIGONG_SECRET_KEY="$(openssl rand -base64 32)"
 ./dsh-neigong
@@ -417,9 +417,9 @@ Embeds both the Admin Console and connect plugin with zero runtime deps. See [pl
 
 | Platform | Architecture | ✨ Demo Edition (Trial-Code Ready) | 🏢 Standard Enterprise Edition (Self-Hosted) |
 | --- | --- | --- | --- |
-| **macOS** | Apple Silicon (M1–M4) | [DSH-Neigong-Demo-mac-arm64.dmg](https://github.com/vibeinging/dsh-neigong/releases/latest/download/DSH-Neigong-Demo-mac-arm64.dmg) | [DSH-Neigong-mac-arm64.dmg](https://github.com/vibeinging/dsh-neigong/releases/latest/download/DSH-Neigong-mac-arm64.dmg) |
-| **macOS** | Intel (x86_64) | [DSH-Neigong-Demo-mac-x64.dmg](https://github.com/vibeinging/dsh-neigong/releases/latest/download/DSH-Neigong-Demo-mac-x64.dmg) | [DSH-Neigong-mac-x64.dmg](https://github.com/vibeinging/dsh-neigong/releases/latest/download/DSH-Neigong-mac-x64.dmg) |
-| **Windows** | x64 Installer | [DSH-Neigong-Demo-win-x64-setup.exe](https://github.com/vibeinging/dsh-neigong/releases/latest/download/DSH-Neigong-Demo-win-x64-setup.exe) | [DSH-Neigong-win-x64-setup.exe](https://github.com/vibeinging/dsh-neigong/releases/latest/download/DSH-Neigong-win-x64-setup.exe) |
+| **macOS** | Apple Silicon (M1–M4) | [DSH-Neigong-Demo-mac-arm64.dmg](https://github.com/neigong-ai/dsh-neigong/releases/latest/download/DSH-Neigong-Demo-mac-arm64.dmg) | [DSH-Neigong-mac-arm64.dmg](https://github.com/neigong-ai/dsh-neigong/releases/latest/download/DSH-Neigong-mac-arm64.dmg) |
+| **macOS** | Intel (x86_64) | [DSH-Neigong-Demo-mac-x64.dmg](https://github.com/neigong-ai/dsh-neigong/releases/latest/download/DSH-Neigong-Demo-mac-x64.dmg) | [DSH-Neigong-mac-x64.dmg](https://github.com/neigong-ai/dsh-neigong/releases/latest/download/DSH-Neigong-mac-x64.dmg) |
+| **Windows** | x64 Installer | [DSH-Neigong-Demo-win-x64-setup.exe](https://github.com/neigong-ai/dsh-neigong/releases/latest/download/DSH-Neigong-Demo-win-x64-setup.exe) | [DSH-Neigong-win-x64-setup.exe](https://github.com/neigong-ai/dsh-neigong/releases/latest/download/DSH-Neigong-win-x64-setup.exe) |
 
 - **✨ Demo Edition**: Pre-pointed to `https://neigong.mediaprogram.cn` with built-in Trial-Code sign-in and QR prompt; enters the full Bento Workbench & 6 live showroom apps immediately after code verification, and can switch to any self-hosted server anytime.
 - **🏢 Standard Enterprise Edition**: Zero preset URLs—connects cleanly to your own intranet control plane.
@@ -464,7 +464,7 @@ Automatically configures device-code login, model gateway, MCP connections, and 
 | [neigong-market/](neigong-market/README.md) | Curated enterprise market (42 verified plugins · 4 packs · [Live Site](https://market.neigong.mediaprogram.cn)) | Read-only `/npm/`, Format-1 `index.json`, SHA-256 report | [DSH Neigong (Apache-2.0+)](LICENSE) |
 | [integrations/](integrations/README.md) | Verified legacy system integrations (Redmine 6 · Gitea 1.22) | Docker Compose + reproducible E2E suites (`verify.mjs`) | [DSH Neigong (Apache-2.0+)](LICENSE) |
 | [Stress & Red-Team Report](docs/reports/2026-12-03_real-scenario-stress-test.md) | 6 real legacy scenarios & high-intensity red-team dossier | Dynamic signing, RS256 `ee_jwt`, 30-way quota & `legacy-probe` | — |
-| [website/index.html](website/index.html) | Interactive 3D website + 8 videos (ZH/EN · [Live Site](https://vibeinging.github.io/dsh-neigong/)) | Self-contained static HTML/CSS/JS | [DSH Neigong (Apache-2.0+)](LICENSE) |
+| [website/index.html](website/index.html) | Interactive 3D website + 8 videos (ZH/EN · [Live Site](https://neigong-ai.github.io/dsh-neigong/)) | Self-contained static HTML/CSS/JS | [DSH Neigong (Apache-2.0+)](LICENSE) |
 | [deck/index.html](deck/index.html) | Executive product deck (13 slides · [PDF](deck/dsh-neigong-deck.pdf)) | Self-contained static HTML slides | [DSH Neigong (Apache-2.0+)](LICENSE) |
 | [VISION.md](VISION.md) | Product philosophy & architecture direction | Local execution, centralized governance | — |
 | [Deployment Guide](platform/deploy/README.md) | Docker Compose, systemd & air-gapped deployment | Single-binary & intranet rollout | — |
@@ -479,7 +479,7 @@ Automatically configures device-code login, model gateway, MCP connections, and 
 
 ## Community & Feedback
 
-The desktop trial passcode is pinned in our **Feishu Community Group**—join directly to auto-provision an isolated trial account. For product feedback, bug reports, enterprise POCs, or commercial licensing, reach out on WeChat (or open a thread on [GitHub Discussions](https://github.com/vibeinging/dsh-neigong/discussions) & [Issues](https://github.com/vibeinging/dsh-neigong/issues)):
+The desktop trial passcode is pinned in our **Feishu Community Group**—join directly to auto-provision an isolated trial account. For product feedback, bug reports, enterprise POCs, or commercial licensing, reach out on WeChat (or open a thread on [GitHub Discussions](https://github.com/neigong-ai/dsh-neigong/discussions) & [Issues](https://github.com/neigong-ai/dsh-neigong/issues)):
 
 <table>
   <tr>

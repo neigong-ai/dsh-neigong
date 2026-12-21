@@ -41,7 +41,7 @@
 | **[Odoo 17 ERP](../scenarios/vastdb-corp/README.md)** | 财务核算 / 逾期应收 / 部门预算 / 差旅费控 | **0 行** | `ee_jwt` → JSON-RPC 实时在职核验 + 部门锁权 + 85% 预算红线 + 写前确认真实落库 `hr.expense` | [`odoo-erp-adapter`](../platform/extensions/official/odoo-erp-adapter) | ✅ **全真联调通过**<br/>（`node scenarios/vastdb-corp/verify-poc.mjs`） |
 | **[腾讯 TAPD SaaS](../scenarios/vastdb-corp/README.md)** | 企业研发缺陷与需求协作（线上真实 SaaS） | **0 行** | `ee_jwt` → 真实中文处理人映射 + 线上缺陷读取压缩 + 写评论强制写前确认防脏写 | [`tapd-adapter`](../platform/extensions/official/tapd-adapter) | ✅ **全真联调通过**<br/>（`node scenarios/vastdb-corp/verify-poc.mjs`） |
 | **RuoYi（若依）** *(规划中)* | 国内政企主流 Java / Spring Boot 自研系统 | ~80 行 Spring Filter | `ee_jwt` 验签还原 Spring Security `LoginUser`，无缝继承 5 级 `@DataScope` | [`ee-jwt-adapter`](../platform/extensions/official/ee-jwt-adapter) | ⏳ 待补充 |
-| **EspoCRM** *(规划中)* | 开源企业 CRM（客户 / 商机） | 0 行 | `user_secret` / 代理映射，验证 Team/Own 行级与字段级脱敏 | `user_secret` / `legacy-http-proxy` | ⏳ 待补充 |
+| **[EspoCRM 9](./espocrm/README.md)** | 开源企业 CRM（客户 / 商机） | **0 行** | ① OpenAPI + `ee_jwt` → 动态注入员工 API User `X-Api-Key` 代理<br/>② 个人 `X-Api-Key`（`user_secret`）直连 | [`legacy-http-proxy`](../platform/extensions/official/legacy-http-proxy)<br/>（`-lookup-mode=espocrm`） | ✅ **12/12 通过**<br/>（`node integrations/espocrm/verify.mjs`） |
 
 ---
 

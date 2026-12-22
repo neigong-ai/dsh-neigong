@@ -53,10 +53,10 @@ func (s *Server) handleConnectReplay(w http.ResponseWriter, r *http.Request) {
 	if sp.Type == "sql" {
 		dsn := strings.TrimSpace(req.Secret)
 		if dsn == "" {
-			writeErr(w, http.StatusBadRequest, "受控只读 SQL 连接需要在 secret 中传入只读数据库 DSN（postgres://...）")
+			writeErr(w, http.StatusBadRequest, "受控只读 SQL 连接需要在 secret 中传入只读数据库 DSN（postgres://... 或 mysql://...）")
 			return
 		}
-		cfg := sqlConfigFromSpec(&sp, "")
+		cfg := s.sqlConfigFromSpec(&sp, "")
 		info, err := sqlconn.IntrospectSchema(r.Context(), dsn, cfg)
 		if err != nil {
 			writeJSON(w, http.StatusOK, map[string]any{
@@ -70,13 +70,24 @@ func (s *Server) handleConnectReplay(w http.ResponseWriter, r *http.Request) {
 			"ok":          true,
 			"schema":      info,
 			"tools_found": []string{"sql_schema", "sql_query"},
-			"hint":        fmt.Sprintf("受控只读 PostgreSQL（%s）试连成功，发现 %d 张可读表/视图；只读事务与 SQL 护栏已就绪，可以 create 了。", info.Schema, len(info.Tables)),
+			"hint":        fmt.Sprintf("受控只读 %s（%s）试连成功，发现 %d 张可读表/视图；只读事务与 SQL 护栏已就绪，可以 create 了。", sqlDialectLabel(info.Dialect), info.Schema, len(info.Tables)),
 		}
 		sampleQuery := strings.TrimSpace(req.Sample.Body)
 		if sampleQuery == "" {
 			sampleQuery = strings.TrimSpace(req.Sample.Query)
 		}
 		if sampleQuery != "" {
+			if sp.SQL != nil && sp.SQL.RowScopeColumn != "" {
+				scopeVal, serr := s.renderSQLRowScopeValue(r.Context(), &store.Asset{Kind: store.KindConnection}, &sp, v)
+				if serr != nil {
+					resp["ok"] = false
+					resp["error"] = serr.Error()
+					resp["hint"] = "连接通了，但无法解析当前用户的行级隔离归属值：" + serr.Error()
+					writeJSON(w, http.StatusOK, resp)
+					return
+				}
+				cfg.RowScopeValue = scopeVal
+			}
 			res, qerr := sqlconn.ExecuteReadOnlyQuery(r.Context(), dsn, cfg, sampleQuery)
 			if qerr != nil {
 				resp["ok"] = false
@@ -366,7 +377,7 @@ func init() {
 	for k, v := range map[string]*agentSpec{
 		"POST /api/me/connections/replay": {
 			Tool: "ent_connect", Action: "replay",
-			Summary: "用草稿配置验证连通性与真实输出：支持 OpenAPI 样例重放、MCP 工具发现、以及受控只读 PostgreSQL（Schema 探测 + 只读样例查询）",
+			Summary: "用草稿配置验证连通性与真实输出：支持 OpenAPI 样例重放、MCP 工具发现、以及受控只读 SQL（PostgreSQL / MySQL Schema 探测 + 只读样例查询）",
 			En:      "Replay a working sample or test SQL/MCP connection", Effect: effRead,
 			Params: []agentParam{
 				{Name: "spec", Type: "object", Required: true, In: "body", Desc: "连接配置（{type: 'openapi'|'mcp'|'sql', ...}）"},

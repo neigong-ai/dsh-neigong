@@ -130,7 +130,7 @@ jobs:
           ## 30 秒快速启动（Docker Compose · 无需克隆源码与本地编译）
 
           \`\`\`bash
-          curl -fsSL https://github.com/vibeinging/dsh-neigong/releases/download/${VERSION}/dsh-neigong-deploy-compose.tar.gz | tar xz
+          curl -fsSL https://github.com/neigong-ai/dsh-neigong/releases/download/${VERSION}/dsh-neigong-deploy-compose.tar.gz | tar xz
           cd dsh-neigong-deploy && ./install.sh pg
           \`\`\`
 
@@ -145,7 +145,7 @@ jobs:
 
           \`\`\`bash
           # Linux amd64（另有 linux-arm64 / darwin-arm64 / darwin-amd64）
-          curl -fsSL https://github.com/vibeinging/dsh-neigong/releases/download/${VERSION}/dsh-neigong-linux-amd64.tar.gz | tar xz
+          curl -fsSL https://github.com/neigong-ai/dsh-neigong/releases/download/${VERSION}/dsh-neigong-linux-amd64.tar.gz | tar xz
           export DSH_NEIGONG_DSN='postgres://dsh_ent:password@127.0.0.1:5432/dsh_ent?sslmode=disable'
           export DSH_NEIGONG_SECRET_KEY="\$(openssl rand -base64 32)"
           ./dsh-neigong
@@ -172,9 +172,9 @@ jobs:
 
           ---
 
-          - 🌐 在线交互官网：https://vibeinging.github.io/dsh-neigong/
-          - 📖 部署文档：https://github.com/vibeinging/dsh-neigong/blob/main/platform/deploy/README.md
-          - 💬 开源交流群与讨论区：https://github.com/vibeinging/dsh-neigong#交流群与反馈联系
+          - 🌐 在线交互官网：https://neigong-ai.github.io/dsh-neigong/
+          - 📖 部署文档：https://github.com/neigong-ai/dsh-neigong/blob/main/platform/deploy/README.md
+          - 💬 微信交流与讨论区：https://github.com/neigong-ai/dsh-neigong#微信交流与反馈联系
           EOF
 
           PRERELEASE_FLAG=""

@@ -328,7 +328,7 @@ func (s *Server) handleDeviceApprove(w http.ResponseWriter, r *http.Request) {
 	}
 	if s.opts.DemoSite != nil && s.opts.DemoSite.TrialCodeRequired {
 		if u := currentUser(r); u != nil && strings.EqualFold(u.Username, strings.TrimSpace(s.opts.DemoSite.Username)) {
-			writeErr(w, http.StatusForbidden, "体验站桌面端请使用飞书交流群体验口令登录（扫码进群获取）")
+			writeErr(w, http.StatusForbidden, "体验站桌面端请使用体验口令登录（微信扫码获取）")
 			return
 		}
 	}

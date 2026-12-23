@@ -1,0 +1,1509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>为您的企业量身定做 | 内功台 DSH Neigong</title>
+  <meta name="description" content="内功台 DSH Neigong 企业一线交付（FDE）：深入业务现场，为您私有化部署 AI 智能体底座，零改源码打通 ERP、费控、CRM 与无文档老系统。" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <style>
+    :root {
+      --bg: #13161C;
+      --bg-card: #1A1E26;
+      --bg-card-2: #212630;
+      --hairline: rgba(255, 255, 255, 0.11);
+      --hairline-strong: rgba(255, 255, 255, 0.19);
+      --text: #F8FAFC;
+      --text-2: #C2C8D4;
+      --text-3: #8E96A6;
+      --gold: #E8D9BC;
+      --gold-soft: rgba(232, 217, 188, 0.18);
+      --gold-dim: #C4B497;
+      --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; color-scheme: dark; background: var(--bg); }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 72% 40% at 22% 0%, rgba(232, 217, 188, 0.13), transparent 62%),
+        radial-gradient(ellipse 60% 36% at 85% 18%, rgba(148, 163, 184, 0.09), transparent 64%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    section[id] { scroll-margin-top: 76px; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ======================== HEADER ======================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 66px;
+      background: rgba(19, 22, 28, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: 1px solid var(--hairline-strong);
+      color: #E4E4E7;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .back-pill:hover {
+      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 13.5px;
+      color: var(--text-2);
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active { color: #FFFFFF; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-text-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 13px;
+      padding: 6px 4px;
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .header-text-btn:hover { color: #FFFFFF; }
+
+    .pill-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #000000;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid #FFFFFF;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .pill-white:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .pill-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 20px;
+      border-radius: 9999px;
+      background: rgba(18, 18, 22, 0.86);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 500;
+      border: 1px solid var(--hairline-strong);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .pill-dark:hover {
+      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ======================== 1. HERO (EDITORIAL CHAMPAGNE) ======================== */
+    .ent-hero {
+      padding: 112px 0 88px;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 22px;
+    }
+
+    .ent-hero-title {
+      margin: 0 0 26px;
+      font-size: clamp(42px, 6.2vw, 76px);
+      font-weight: 640;
+      line-height: 1.08;
+      letter-spacing: -0.038em;
+      color: var(--gold);
+    }
+
+    .ent-hero-sub {
+      margin: 0 0 42px;
+      max-width: 660px;
+      font-size: clamp(17px, 1.8vw, 20px);
+      line-height: 1.72;
+      color: var(--text-2);
+    }
+
+    .ent-hero-ctas {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    /* Signature Concentric Double-Ring Pill CTA */
+    .btn-halo-wrap {
+      display: inline-flex;
+      padding: 5px;
+      border-radius: 9999px;
+      border: 1px solid rgba(214, 199, 170, 0.36);
+      background: rgba(214, 199, 170, 0.05);
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-halo-wrap:hover {
+      border-color: rgba(214, 199, 170, 0.72);
+      transform: translateY(-1px);
+    }
+
+    .btn-halo-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 26px;
+      border-radius: 9999px;
+      border: none;
+      background: #FFFFFF;
+      color: #000000;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .hero-secondary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #D4D4D8;
+      transition: color 0.18s ease, gap 0.18s ease;
+    }
+
+    .hero-secondary-link:hover { color: #FFFFFF; gap: 9px; }
+
+    /* ======================== 2. MONUMENTAL FDE STATEMENT ======================== */
+    .fde-band {
+      padding: 36px 0 110px;
+    }
+
+    .fde-banner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline-strong);
+      margin-bottom: 64px;
+      flex-wrap: wrap;
+    }
+
+    .fde-monument {
+      font-size: clamp(92px, 17vw, 220px);
+      font-weight: 700;
+      line-height: 0.84;
+      letter-spacing: -0.055em;
+      background: linear-gradient(180deg, #F3E7CE 0%, rgba(232, 217, 188, 0.48) 76%, rgba(232, 217, 188, 0.1) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+    }
+
+    .fde-subtitle {
+      font-size: clamp(14px, 1.5vw, 18px);
+      color: var(--gold-dim);
+      letter-spacing: 0.04em;
+      padding-bottom: 10px;
+      text-align: right;
+    }
+
+    .fde-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    .fde-left-title {
+      margin: 0 0 18px;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 620;
+      line-height: 1.24;
+      letter-spacing: -0.028em;
+    }
+
+    .fde-left-desc {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: var(--text-2);
+      max-width: 460px;
+    }
+
+    .fde-defs {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .fde-def-row {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+
+    .fde-def-term {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .fde-def-en {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: -0.015em;
+    }
+
+    .fde-def-zh {
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
+    .fde-def-desc {
+      margin: 0;
+      font-size: 14.8px;
+      line-height: 1.72;
+      color: var(--text-2);
+    }
+
+    /* ======================== 3. 3D CONSTELLATION CANVAS ======================== */
+    .constellation-band {
+      position: relative;
+      height: 540px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 62% 58% at 50% 50%, rgba(232, 217, 188, 0.11), transparent 72%),
+        #161921;
+    }
+
+    #constellation-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .constellation-overlay {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px;
+      background: radial-gradient(ellipse 48% 46% at 50% 50%, rgba(22, 25, 33, 0.94) 0%, rgba(22, 25, 33, 0.68) 54%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .constellation-overlay > * { pointer-events: auto; }
+
+    .constellation-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .constellation-title {
+      margin: 0 0 28px;
+      max-width: 680px;
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 620;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+    }
+
+    .constellation-ctas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ======================== 4. PRODUCT PROOF CARDS ======================== */
+    .band {
+      padding: 108px 0;
+    }
+
+    .band-bordered {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 640;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .section-sub {
+      margin: 0 0 48px;
+      max-width: 680px;
+      font-size: 16px;
+      line-height: 1.72;
+      color: var(--text-2);
+      text-wrap: balance;
+    }
+
+    .proof-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .proof-card {
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%), var(--bg-card);
+      border: 1px solid var(--hairline);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.25s ease;
+    }
+
+    .proof-card:hover { border-color: var(--hairline-strong); }
+
+    .proof-name {
+      margin: 0 0 12px;
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 640;
+      letter-spacing: -0.024em;
+    }
+
+    .proof-desc {
+      margin: 0 0 22px;
+      font-size: 15px;
+      line-height: 1.74;
+      color: var(--text-2);
+    }
+
+    .proof-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .proof-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+      padding: 4px 11px;
+      border-radius: 9999px;
+      border: 1px solid rgba(214, 199, 170, 0.25);
+      background: rgba(214, 199, 170, 0.05);
+    }
+
+    .proof-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .proof-visual {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--hairline-strong);
+      background: #141417;
+      aspect-ratio: 16 / 10;
+      cursor: zoom-in;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    }
+
+    .proof-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.45s var(--ease);
+    }
+
+    .proof-visual:hover img { transform: scale(1.018); }
+
+    /* ======================== 5. APPROACH SPLIT ======================== */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 490px) minmax(0, 1fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    .approach-body {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: 16px;
+      line-height: 1.82;
+      color: var(--text-2);
+      padding-top: 8px;
+    }
+
+    .approach-body p { margin: 0; }
+    .approach-body strong { color: #FFFFFF; font-weight: 560; }
+
+    /* ======================== 6. SERVICES BENTO ======================== */
+    .split-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(214, 199, 170, 0.34);
+      background: var(--bg-card-2);
+    }
+
+    .service-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--gold-dim);
+      margin-bottom: 12px;
+    }
+
+    .service-title {
+      margin: 0 0 12px;
+      font-size: 21px;
+      font-weight: 620;
+      letter-spacing: -0.02em;
+    }
+
+    .service-desc {
+      margin: 0;
+      font-size: 14.8px;
+      line-height: 1.74;
+      color: var(--text-2);
+    }
+
+    .service-list {
+      margin: 0;
+      padding: 16px 0 0;
+      list-style: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
+    .service-list li::before {
+      content: "· ";
+      color: var(--gold-dim);
+    }
+
+    /* ======================== 7. BOTTOM CTA & FOOTER ======================== */
+    .contact-band {
+      padding: 96px 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .contact-title {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 640;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+
+    .contact-desc {
+      margin: 0;
+      max-width: 560px;
+      font-size: 15.5px;
+      color: var(--text-2);
+    }
+
+    .ent-footer {
+      border-top: 1px solid var(--hairline);
+      padding: 28px 0 36px;
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
+    .ent-footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .ent-footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--text-2);
+    }
+
+    .ent-footer-links a:hover { color: #FFFFFF; }
+
+    /* ======================== MODAL & LIGHTBOX ======================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 22px;
+      background: #1B1F28;
+      border: 1px solid var(--hairline-strong);
+      padding: 28px;
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.56);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 620;
+      color: var(--gold);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline-strong);
+      background: transparent;
+      color: var(--text-2);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.4); }
+
+    .contact-modal-body {
+      display: grid;
+      grid-template-columns: 196px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .qr-card-frame {
+      padding: 10px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      width: 196px;
+      height: 196px;
+      margin: 0 auto;
+    }
+
+    .qr-card-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .contact-modal-info h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 620;
+    }
+
+    .contact-modal-info p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-2);
+    }
+
+    .contact-checklist {
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-3);
+    }
+
+    .contact-checklist li::before {
+      content: "✓ ";
+      color: var(--gold);
+    }
+
+    .contact-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(16px);
+      display: none;
+      flex-direction: column;
+    }
+
+    .lightbox.is-open { display: flex; }
+
+    .lightbox-bar {
+      height: 56px;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .lightbox-title {
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      overflow: auto;
+    }
+
+    .lightbox-stage img {
+      max-width: 96vw;
+      max-height: calc(100vh - 112px);
+      border-radius: 10px;
+      border: 1px solid var(--hairline-strong);
+    }
+
+    /* ======================== RESPONSIVE ======================== */
+    @media (max-width: 960px) {
+      .header-nav { display: none; }
+      .fde-grid,
+      .proof-card,
+      .approach-grid,
+      .split-head,
+      .services-grid { grid-template-columns: 1fr; gap: 32px; }
+      .fde-def-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      .ent-hero { padding: 68px 0 56px; }
+      .band { padding: 72px 0; }
+      .proof-card, .service-card { padding: 22px; }
+      .contact-modal-body { grid-template-columns: 1fr; text-align: center; }
+      .contact-modal-actions { justify-content: center; }
+      .header-actions .header-gh { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================== HEADER ======================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="back-pill" data-i18n="backHome">← 返回内功台官网</a>
+
+      <nav class="header-nav" aria-label="企业导航">
+        <a href="#philosophy" class="nav-link" data-nav="philosophy" data-i18n="navAbout">了解我们 &gt;</a>
+        <a href="#proof" class="nav-link" data-nav="proof" data-i18n="navProof">开源底座 &gt;</a>
+        <a href="#solutions" class="nav-link" data-nav="solutions" data-i18n="navSolutions">合作方向 &gt;</a>
+        <a href="#contact" class="nav-link" data-nav="contact" data-i18n="navContact">开始沟通 &gt;</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://github.com/neigong-ai/dsh-neigong" target="_blank" rel="noopener" class="header-text-btn header-gh">GitHub ↗</a>
+        <button type="button" class="header-text-btn" id="lang-toggle" aria-label="Switch Language">EN</button>
+        <button type="button" class="pill-white" data-open-contact data-i18n="navTalk">和我们聊聊 ↗</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================== 1. HERO ======================== -->
+    <section class="ent-hero">
+      <div class="container">
+        <div class="hero-kicker" data-i18n="heroKicker">DSH NEIGONG · ENTERPRISE DELIVERY</div>
+        <h1 class="ent-hero-title" data-i18n="heroTitle">为您的企业量身定做</h1>
+        <p class="ent-hero-sub" data-i18n="heroSub">
+          您的业务，有自己的存量底盘与工作方式。我们把开源 AI 底座、安全架构与工程团队带到业务一线，为您打通老系统、控住权限与数据，交付真正跑起来的企业 AI 工作台。
+        </p>
+        <div class="ent-hero-ctas">
+          <div class="btn-halo-wrap">
+            <button type="button" class="btn-halo-inner" data-open-contact data-i18n="heroPrimary">和我们聊聊 ↗</button>
+          </div>
+          <a href="#philosophy" class="hero-secondary-link" data-i18n="heroSecondary">了解我们能做什么 &gt;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 2. FDE MONUMENTAL STATEMENT ======================== -->
+    <section class="fde-band" id="philosophy">
+      <div class="container">
+        <div class="fde-banner">
+          <div class="fde-monument" aria-hidden="true">FDE</div>
+          <div class="fde-subtitle" data-i18n="fdeSub">Forward Deployed Engineering · 前线部署工程</div>
+        </div>
+
+        <div class="fde-grid">
+          <div>
+            <h2 class="fde-left-title" data-i18n="fdeLeftTitle">深入业务一线，<br>不做浮在表面的演示。</h2>
+            <p class="fde-left-desc" data-i18n="fdeLeftDesc">
+              多加一个通用聊天框，解决不了企业的真实问题。真正运转的业务，藏在老 ERP、旧费控、无文档客户端、部门表格和严格的审批边界里。我们派一线工程师与您的业务和 IT 并肩，把 AI 真正接进公司底盘。
+            </p>
+          </div>
+
+          <div class="fde-defs">
+            <div class="fde-def-row">
+              <div class="fde-def-term">
+                <span class="fde-def-en">Connect</span>
+                <span class="fde-def-zh" data-i18n="def1Zh">前线勘测 · 零改接入</span>
+              </div>
+              <p class="fde-def-desc" data-i18n="def1Desc">不推翻既有系统。通过 OpenAPI、MCP 与纯离线勘测工具，在不改源码的前提下，把老 ERP、CRM、OA 与 Win32 客户端接成标准 AI 能力。</p>
+            </div>
+
+            <div class="fde-def-row">
+              <div class="fde-def-term">
+                <span class="fde-def-en">Govern</span>
+                <span class="fde-def-zh" data-i18n="def2Zh">内网部署 · 安全控权</span>
+              </div>
+              <p class="fde-def-desc" data-i18n="def2Desc">单二进制 / Docker 私有部署，支持物理断网。密钥与国密 SM3 锁在服务端，部门硬隔离、写前人工确认与只增不改审计全部按规范落地。</p>
+            </div>
+
+            <div class="fde-def-row">
+              <div class="fde-def-term">
+                <span class="fde-def-en">Deliver</span>
+                <span class="fde-def-zh" data-i18n="def3Zh">按岗交付 · 持续演进</span>
+              </div>
+              <p class="fde-def-desc" data-i18n="def3Desc">围绕采购比价、财务核票、销售跟单、研发排障等高频岗位交付可用微应用，并让您的内部 IT 团队具备自主扩展新场景的能力。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 3. 3D SYSTEM & SCENARIO CONSTELLATION ======================== -->
+    <section class="constellation-band" aria-label="覆盖的业务系统与行业场景">
+      <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+      <div class="constellation-overlay">
+        <div class="constellation-kicker" data-i18n="constKicker">ONE FOUNDATION · REAL ENTERPRISE STACKS</div>
+        <h2 class="constellation-title" data-i18n="constTitle">打通传统制造、商贸、软件研发与政企纯离线环境的真实底盘</h2>
+        <div class="constellation-ctas">
+          <a href="#solutions" class="pill-white" data-i18n="constBtn1">查看交付方案</a>
+          <button type="button" class="pill-dark" data-open-contact data-i18n="constBtn2">联系我们</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 4. OPEN-SOURCE PRODUCT CREDIBILITY ======================== -->
+    <section class="band" id="proof">
+      <div class="container">
+        <div class="section-kicker" data-i18n="proofKicker">PROVEN ARCHITECTURE</div>
+        <h2 class="section-title" data-i18n="proofTitle">我们把一线工程实践，沉淀成了开源底座。</h2>
+        <p class="section-sub" data-i18n="proofSub">
+          不是概念 PPT，也不靠封闭黑盒绑定客户。所有核心能力都在开源代码与线上样板站公开可验。
+        </p>
+
+        <div class="proof-stack">
+          <!-- Proof Card 1 -->
+          <article class="proof-card">
+            <div>
+              <h3 class="proof-name" data-i18n="p1Name">内功台 · 企业管控与桌面工作台</h3>
+              <p class="proof-desc" data-i18n="p1Desc">
+                服务端（Go + React + PostgreSQL 单文件二进制）与员工端（基于 DSH 生态的跨平台桌面工作台）彻底解耦：推理在端侧直读本地文件，治理与密钥边界锁在企业内网。
+              </p>
+              <div class="proof-badges">
+                <span class="proof-badge" data-i18n="p1B1">开源透明可审计</span>
+                <span class="proof-badge" data-i18n="p1B2">零密钥落地</span>
+                <span class="proof-badge" data-i18n="p1B3">支持物理断网</span>
+              </div>
+              <div class="proof-actions">
+                <a href="../" class="pill-white" data-i18n="p1Cta1">了解内功台产品 →</a>
+                <a href="https://neigong.mediaprogram.cn" target="_blank" rel="noopener" class="pill-dark" data-i18n="p1Cta2">在线体验样板站 ↗</a>
+              </div>
+            </div>
+            <div class="proof-visual" data-zoom-img="../assets/showroom-workbench-home.png" data-zoom-title="内功台 · 员工桌面工作台实景">
+              <img src="../assets/showroom-workbench-home.png" alt="内功台桌面端首页工作台" />
+            </div>
+          </article>
+
+          <!-- Proof Card 2 -->
+          <article class="proof-card">
+            <div>
+              <h3 class="proof-name" data-i18n="p2Name">严选插件市场 &amp; 无文档老系统勘测</h3>
+              <p class="proof-desc" data-i18n="p2Desc">
+                42 个经 L1/L2/L3 供应链安全扫描与 SHA-256 锁定的企业插件，配合 4 套行业装机包、多源私服隔离与 DMZ 离线 .tar 摆渡，让老系统接入既快又稳。
+              </p>
+              <div class="proof-badges">
+                <span class="proof-badge" data-i18n="p2B1">42 个安检验真插件</span>
+                <span class="proof-badge" data-i18n="p2B2">4 套行业装机包</span>
+                <span class="proof-badge" data-i18n="p2B3">离线 HAR 勘测</span>
+              </div>
+              <div class="proof-actions">
+                <a href="https://market.neigong.mediaprogram.cn" target="_blank" rel="noopener" class="pill-white" data-i18n="p2Cta1">逛严选插件市场 ↗</a>
+                <a href="https://github.com/neigong-ai/dsh-neigong" target="_blank" rel="noopener" class="pill-dark" data-i18n="p2Cta2">查看 GitHub 源码 ↗</a>
+              </div>
+            </div>
+            <div class="proof-visual" data-zoom-img="../assets/console-dsh-market-import.png" data-zoom-title="内功台 · 严选市场一键对接与安检">
+              <img src="../assets/console-dsh-market-import.png" alt="内功台严选市场与供应链安检后台" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 5. TEAM & APPROACH ======================== -->
+    <section class="band band-bordered">
+      <div class="container">
+        <div class="approach-grid">
+          <div>
+            <div class="section-kicker" data-i18n="teamKicker">OUR APPROACH</div>
+            <h2 class="section-title" style="margin-bottom:0;" data-i18n="teamTitle">懂大模型，懂安全架构，更懂传统企业的真实底盘。</h2>
+          </div>
+          <div class="approach-body">
+            <p data-i18n="teamP1">
+              大多数企业 AI 项目停留在 Demo 阶段，不是因为模型不够聪明，而是因为<strong>旧系统的接口没人敢动、权限边界划不清楚、审批责任没法闭环</strong>。
+            </p>
+            <p data-i18n="teamP2">
+              我们坚持用工程和架构解决落地问题：把可复用的安全与协议能力沉淀在开源底座里，把最耗时的一线勘测、流程对齐与内网联调做到位，交付一套<strong>老板放心、IT 管得住、员工每天愿意打开</strong>的真实系统。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 6. SERVICES BENTO ======================== -->
+    <section class="band band-bordered" id="solutions">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <div class="section-kicker" data-i18n="srvKicker">SERVICES &amp; DELIVERY</div>
+            <h2 class="section-title" style="margin-bottom:0;" data-i18n="srvHeading">合作方向与交付服务</h2>
+          </div>
+          <p class="section-sub" style="margin:0;" data-i18n="srvSub">
+            既支持免费开源自部署，也提供从 POC 验证到全公司私有化上线的按需定制交付。
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div>
+              <div class="service-num">01 · PRIVATE DEPLOYMENT</div>
+              <h3 class="service-title" data-i18n="s1Title">私有化部署与安全加固</h3>
+              <p class="service-desc" data-i18n="s1Desc">完成内网机房或纯离线环境的双端部署、国产化适配、LDAP / OIDC / 飞书钉钉企微打通，以及私有大模型接入与部门算力控费配置。</p>
+            </div>
+            <ul class="service-list" data-i18n="s1List">
+              <li>单二进制 / Docker / K8s</li>
+              <li>物理断网与 DMZ 摆渡</li>
+              <li>组织同步与权限矩阵</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-num">02 · LEGACY INTEGRATION (FDE)</div>
+              <h3 class="service-title" data-i18n="s2Title">存量老系统定制接入</h3>
+              <p class="service-desc" data-i18n="s2Desc">针对用友、金蝶、SAP、自研 ERP、旧费控及无文档 C/S 老客户端进行现场勘测与协议封装，配置国密 SM3 托管、body_lock 隔离与写前审批锁。</p>
+            </div>
+            <ul class="service-list" data-i18n="s2List">
+              <li>零改老系统源码</li>
+              <li>无文档接口勘测与仿真</li>
+              <li>读写分离与写前确认</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-num">03 · WORKBENCH CO-CREATION</div>
+              <h3 class="service-title" data-i18n="s3Title">岗位 AI 微应用联合共创</h3>
+              <p class="service-desc" data-i18n="s3Desc">围绕采购三家比价、财务智能核票、销售跟单复盘、研发值班排障等核心场景，按周快速落地可用工作台，并培训企业内部 IT 自主迭代新应用。</p>
+            </div>
+            <ul class="service-list" data-i18n="s3List">
+              <li>1–2 周跑通首批 POC</li>
+              <li>桌面端 + IM 双端触达</li>
+              <li>完整源码与模板移交</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-num">04 · COMMERCIAL &amp; SLA</div>
+              <h3 class="service-title" data-i18n="s4Title">商业授权与长期护航</h3>
+              <p class="service-desc" data-i18n="s4Desc">面向需要企业级 SLA 保障、品牌白标定制（Branding）、私有插件市场运维及多子公司规模化推广的客户，提供规范的商业授权与专属技术支持。</p>
+            </div>
+            <ul class="service-list" data-i18n="s4List">
+              <li>企业品牌白标定制</li>
+              <li>专属工程师 SLA 响应</li>
+              <li>合法合规商业授权</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 7. BOTTOM LEAD-GEN BAND ======================== -->
+    <section class="contact-band" id="contact">
+      <div class="container">
+        <div class="contact-row">
+          <div>
+            <h2 class="contact-title" data-i18n="ctaTitle">聊聊您想落地的业务场景。</h2>
+            <p class="contact-desc" data-i18n="ctaDesc">扫码添加微信并备注「内功台」，直接对接核心工程师，沟通私有化 POC、存量系统接入与商业合作。</p>
+          </div>
+          <div class="btn-halo-wrap">
+            <button type="button" class="btn-halo-inner" data-open-contact data-i18n="ctaBtn">和我们聊聊 ↗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== MINIMAL FOOTER ======================== -->
+  <footer class="ent-footer">
+    <div class="container ent-footer-inner">
+      <div data-i18n="footBrand">内功台 DSH Neigong · 企业私有化 AI 智能体底座</div>
+      <div class="ent-footer-links">
+        <a href="../" data-i18n="footHome">返回产品官网</a>
+        <a href="https://neigong.mediaprogram.cn" target="_blank" rel="noopener" data-i18n="footDemo">在线体验 ↗</a>
+        <a href="https://market.neigong.mediaprogram.cn" target="_blank" rel="noopener" data-i18n="footMarket">严选市场 ↗</a>
+        <a href="https://github.com/neigong-ai/dsh-neigong" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== ENTERPRISE CONTACT MODAL ======================== -->
+  <div class="modal-backdrop" id="contact-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 class="modal-title" data-i18n="modalTitle">直接对接内功台核心团队</h3>
+        <button type="button" class="modal-close" id="contact-close" aria-label="关闭">&times;</button>
+      </div>
+      <div class="contact-modal-body">
+        <div class="qr-card-frame">
+          <img src="../assets/wechat-contact-qr.png" alt="微信联系二维码" />
+        </div>
+        <div class="contact-modal-info">
+          <h4 data-i18n="modalH4">微信扫码直连（备注「内功台」）</h4>
+          <p data-i18n="modalP">无需经过层层销售转接，直接与架构师和核心开发沟通您的网络环境、待接入老系统与试点目标。</p>
+          <ul class="contact-checklist">
+            <li data-i18n="modalC1">私有化部署与物理断网架构评估</li>
+            <li data-i18n="modalC2">老 ERP / 费控 / CRM 无改源码接入 POC</li>
+            <li data-i18n="modalC3">商业授权、品牌定制与 SLA 支持</li>
+          </ul>
+          <div class="contact-modal-actions">
+            <a href="../assets/wechat-contact-qr.png" download="dsh-neigong-enterprise-wechat.png" class="pill-white" style="height:34px;font-size:12.5px;" data-i18n="modalSave">保存微信二维码 ↓</a>
+            <a href="https://neigong.mediaprogram.cn" target="_blank" rel="noopener" class="pill-dark" style="height:34px;font-size:12.5px;" data-i18n="modalDemo">先看线上样板站 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== LIGHTBOX ======================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-bar">
+      <span class="lightbox-title" id="lightbox-title"></span>
+      <button type="button" class="pill-dark" id="lightbox-close" style="height:30px;padding:0 12px;font-size:12px;" data-i18n="closeLightbox">关闭 (ESC)</button>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var currentLang = 'zh';
+      try {
+        var saved = localStorage.getItem('neigong_lang');
+        if (saved === 'en' || saved === 'zh') currentLang = saved;
+      } catch (e) {}
+      if (location.search.indexOf('lang=en') !== -1) currentLang = 'en';
+      if (location.search.indexOf('lang=zh') !== -1) currentLang = 'zh';
+
+      var i18n = {
+        zh: {
+          pageTitle: '为您的企业量身定做 | 内功台 DSH Neigong',
+          backHome: '← 返回内功台官网',
+          navAbout: '了解我们 >',
+          navProof: '开源底座 >',
+          navSolutions: '合作方向 >',
+          navContact: '开始沟通 >',
+          navTalk: '和我们聊聊 ↗',
+          langBtn: 'EN',
+          heroKicker: 'DSH NEIGONG · ENTERPRISE DELIVERY',
+          heroTitle: '为您的企业量身定做',
+          heroSub: '您的业务，有自己的存量底盘与工作方式。我们把开源 AI 底座、安全架构与工程团队带到业务一线，为您打通老系统、控住权限与数据，交付真正跑起来的企业 AI 工作台。',
+          heroPrimary: '和我们聊聊 ↗',
+          heroSecondary: '了解我们能做什么 >',
+          fdeSub: 'Forward Deployed Engineering · 前线部署工程',
+          fdeLeftTitle: '深入业务一线，<br>不做浮在表面的演示。',
+          fdeLeftDesc: '多加一个通用聊天框，解决不了企业的真实问题。真正运转的业务，藏在老 ERP、旧费控、无文档客户端、部门表格和严格的审批边界里。我们派一线工程师与您的业务和 IT 并肩，把 AI 真正接进公司底盘。',
+          def1Zh: '前线勘测 · 零改接入',
+          def1Desc: '不推翻既有系统。通过 OpenAPI、MCP 与纯离线勘测工具，在不改源码的前提下，把老 ERP、CRM、OA 与 Win32 客户端接成标准 AI 能力。',
+          def2Zh: '内网部署 · 安全控权',
+          def2Desc: '单二进制 / Docker 私有部署，支持物理断网。密钥与国密 SM3 锁在服务端，部门硬隔离、写前人工确认与只增不改审计全部按规范落地。',
+          def3Zh: '按岗交付 · 持续演进',
+          def3Desc: '围绕采购比价、财务核票、销售跟单、研发排障等高频岗位交付可用微应用，并让您的内部 IT 团队具备自主扩展新场景的能力。',
+          constKicker: 'ONE FOUNDATION · REAL ENTERPRISE STACKS',
+          constTitle: '打通传统制造、商贸、软件研发与政企纯离线环境的真实底盘',
+          constBtn1: '查看交付方案',
+          constBtn2: '联系我们',
+          proofKicker: 'PROVEN ARCHITECTURE',
+          proofTitle: '我们把一线工程实践，沉淀成了开源底座。',
+          proofSub: '不是概念 PPT，也不靠封闭黑盒绑定客户。所有核心能力都在开源代码与线上样板站公开可验。',
+          p1Name: '内功台 · 企业管控与桌面工作台',
+          p1Desc: '服务端（Go + React + PostgreSQL 单文件二进制）与员工端（基于 DSH 生态的跨平台桌面工作台）彻底解耦：推理在端侧直读本地文件，治理与密钥边界锁在企业内网。',
+          p1B1: '开源透明可审计',
+          p1B2: '零密钥落地',
+          p1B3: '支持物理断网',
+          p1Cta1: '了解内功台产品 →',
+          p1Cta2: '在线体验样板站 ↗',
+          p2Name: '严选插件市场 & 无文档老系统勘测',
+          p2Desc: '42 个经 L1/L2/L3 供应链安全扫描与 SHA-256 锁定的企业插件，配合 4 套行业装机包、多源私服隔离与 DMZ 离线 .tar 摆渡，让老系统接入既快又稳。',
+          p2B1: '42 个安检验真插件',
+          p2B2: '4 套行业装机包',
+          p2B3: '离线 HAR 勘测',
+          p2Cta1: '逛严选插件市场 ↗',
+          p2Cta2: '查看 GitHub 源码 ↗',
+          teamKicker: 'OUR APPROACH',
+          teamTitle: '懂大模型，懂安全架构，更懂传统企业的真实底盘。',
+          teamP1: '大多数企业 AI 项目停留在 Demo 阶段，不是因为模型不够聪明，而是因为<strong>旧系统的接口没人敢动、权限边界划不清楚、审批责任没法闭环</strong>。',
+          teamP2: '我们坚持用工程和架构解决落地问题：把可复用的安全与协议能力沉淀在开源底座里，把最耗时的一线勘测、流程对齐与内网联调做到位，交付一套<strong>老板放心、IT 管得住、员工每天愿意打开</strong>的真实系统。',
+          srvKicker: 'SERVICES & DELIVERY',
+          srvHeading: '合作方向与交付服务',
+          srvSub: '既支持免费开源自部署，也提供从 POC 验证到全公司私有化上线的按需定制交付。',
+          s1Title: '私有化部署与安全加固',
+          s1Desc: '完成内网机房或纯离线环境的双端部署、国产化适配、LDAP / OIDC / 飞书钉钉企微打通，以及私有大模型接入与部门算力控费配置。',
+          s1List: '<li>单二进制 / Docker / K8s</li><li>物理断网与 DMZ 摆渡</li><li>组织同步与权限矩阵</li>',
+          s2Title: '存量老系统定制接入',
+          s2Desc: '针对用友、金蝶、SAP、自研 ERP、旧费控及无文档 C/S 老客户端进行现场勘测与协议封装，配置国密 SM3 托管、body_lock 隔离与写前审批锁。',
+          s2List: '<li>零改老系统源码</li><li>无文档接口勘测与仿真</li><li>读写分离与写前确认</li>',
+          s3Title: '岗位 AI 微应用联合共创',
+          s3Desc: '围绕采购三家比价、财务智能核票、销售跟单复盘、研发值班排障等核心场景，按周快速落地可用工作台，并培训企业内部 IT 自主迭代新应用。',
+          s3List: '<li>1–2 周跑通首批 POC</li><li>桌面端 + IM 双端触达</li><li>完整源码与模板移交</li>',
+          s4Title: '商业授权与长期护航',
+          s4Desc: '面向需要企业级 SLA 保障、品牌白标定制（Branding）、私有插件市场运维及多子公司规模化推广的客户，提供规范的商业授权与专属技术支持。',
+          s4List: '<li>企业品牌白标定制</li><li>专属工程师 SLA 响应</li><li>合法合规商业授权</li>',
+          ctaTitle: '聊聊您想落地的业务场景。',
+          ctaDesc: '扫码添加微信并备注「内功台」，直接对接核心工程师，沟通私有化 POC、存量系统接入与商业合作。',
+          ctaBtn: '和我们聊聊 ↗',
+          footBrand: '内功台 DSH Neigong · 企业私有化 AI 智能体底座',
+          footHome: '返回产品官网',
+          footDemo: '在线体验 ↗',
+          footMarket: '严选市场 ↗',
+          modalTitle: '直接对接内功台核心团队',
+          modalH4: '微信扫码直连（备注「内功台」）',
+          modalP: '无需经过层层销售转接，直接与架构师和核心开发沟通您的网络环境、待接入老系统与试点目标。',
+          modalC1: '私有化部署与物理断网架构评估',
+          modalC2: '老 ERP / 费控 / CRM 无改源码接入 POC',
+          modalC3: '商业授权、品牌定制与 SLA 支持',
+          modalSave: '保存微信二维码 ↓',
+          modalDemo: '先看线上样板站 ↗',
+          closeLightbox: '关闭 (ESC)'
+        },
+        en: {
+          pageTitle: 'Tailored for Your Enterprise | DSH Neigong',
+          backHome: '← Back to DSH Neigong',
+          navAbout: 'About >',
+          navProof: 'Foundation >',
+          navSolutions: 'Services >',
+          navContact: 'Contact >',
+          navTalk: 'Talk to Us ↗',
+          langBtn: '中文',
+          heroKicker: 'DSH NEIGONG · ENTERPRISE DELIVERY',
+          heroTitle: 'Tailored for your enterprise.',
+          heroSub: 'Your business runs on systems that cannot simply be rewritten. We bring our open-source AI foundation, security architecture, and forward-deployed engineers straight to your operations.',
+          heroPrimary: 'Talk to Us ↗',
+          heroSecondary: 'See what we deliver >',
+          fdeSub: 'Forward Deployed Engineering',
+          fdeLeftTitle: 'Deployed on the front lines.<br>Built for real production.',
+          fdeLeftDesc: 'Adding another standalone chatbot does not fix enterprise operations. Real workflows live inside legacy ERPs, undocumented desktop tools, local spreadsheets, and strict approval chains. Our engineers work alongside your IT and business teams to wire AI safely into your core stack.',
+          def1Zh: 'Zero-Rewrite Discovery',
+          def1Desc: 'Keep existing systems untouched. Use OpenAPI, MCP, and air-gapped discovery probes to wrap legacy ERP, CRM, OA, and Win32 tools into governed AI capabilities.',
+          def2Zh: 'Private & Governed',
+          def2Desc: 'Single-binary or Docker intranet deployment with full air-gap support. Server-vaulted secrets, department hard isolation, human write-confirmation, and append-only audits.',
+          def3Zh: 'Ship & Empower',
+          def3Desc: 'Deliver live role-based micro-apps for procurement, finance, sales, and R&D—and hand over clean templates so your internal IT team can iterate independently.',
+          constKicker: 'ONE FOUNDATION · REAL ENTERPRISE STACKS',
+          constTitle: 'Bridging manufacturing, trading, software engineering, and air-gapped enterprise stacks',
+          constBtn1: 'Explore Services',
+          constBtn2: 'Contact Us',
+          proofKicker: 'PROVEN ARCHITECTURE',
+          proofTitle: 'Field engineering, distilled into an open-source foundation.',
+          proofSub: 'No slideware, no black-box vendor lock-in. Inspect the full open-source codebase and live sandbox before we ever start an engagement.',
+          p1Name: 'DSH Neigong Control Plane & Desktop Workbench',
+          p1Desc: 'Decoupled Go + React + PostgreSQL server binary and cross-platform desktop client: reasoning runs locally with employee files while secrets, quotas, and audits stay locked inside your intranet.',
+          p1B1: 'Open-Source & Auditable',
+          p1B2: 'Zero Client Secrets',
+          p1B3: 'Air-Gap Ready',
+          p1Cta1: 'Explore DSH Neigong →',
+          p1Cta2: 'Tour Live Sandbox ↗',
+          p2Name: 'Curated Plugin Market & Offline Legacy Probe',
+          p2Desc: '42 verified plugins passing L1/L2/L3 static security scans with SHA-256 locks, 4 industry packs, multi-source private registry isolation, and offline DMZ .tar ferry support.',
+          p2B1: '42 Verified Plugins',
+          p2B2: '4 Industry Packs',
+          p2B3: 'Offline HAR Probe',
+          p2Cta1: 'Visit Curated Market ↗',
+          p2Cta2: 'View GitHub Repo ↗',
+          teamKicker: 'OUR APPROACH',
+          teamTitle: 'We know AI models, security architecture, and real legacy operations.',
+          teamP1: 'Most enterprise AI initiatives stall after a demo—not because models lack intelligence, but because <strong>legacy APIs are fragile, org boundaries are unclear, and write approvals are unguarded</strong>.',
+          teamP2: 'We solve adoption through architecture: reusable security guardrails live in our open-source foundation, while our engineers handle discovery, protocol mapping, and intranet rollout—delivering a system <strong>executives trust, IT controls, and staff actually use every day</strong>.',
+          srvKicker: 'SERVICES & DELIVERY',
+          srvHeading: 'How We Work Together',
+          srvSub: 'Self-host free with our open-source foundation, or partner with our engineering team from POC through full company rollout.',
+          s1Title: 'Private Deployment & Hardening',
+          s1Desc: 'End-to-end intranet or physically air-gapped setup, domestic stack adaptation, LDAP/OIDC/Feishu/DingTalk/WeCom sync, and private LLM quota controls.',
+          s1List: '<li>Single Binary / Docker / K8s</li><li>Air-Gap & DMZ .tar Ferry</li><li>Directory Sync & RBAC</li>',
+          s2Title: 'Custom Legacy Integration (FDE)',
+          s2Desc: 'Hands-on discovery and MCP wrapping for SAP, Yonyou, Kingdee, custom ERPs, expense portals, and undocumented Win32 tools with SM3 vaulting and write locks.',
+          s2List: '<li>Zero Legacy Code Edits</li><li>Undocumented API Probing</li><li>Read/Write Split & Sign-Off</li>',
+          s3Title: 'Role Micro-App Co-Creation',
+          s3Desc: 'Ship high-ROI workbenches in weeks—quote comparison, invoice audit, CRM prep, R&D triage—and train your internal IT staff to author new apps via chat.',
+          s3List: '<li>1–2 Week Production POC</li><li>Desktop + IM Channels</li><li>Full Source & Handover</li>',
+          s4Title: 'Commercial Licensing & SLA',
+          s4Desc: 'Commercial licensing, white-label branding, private plugin registry operations, and dedicated engineering SLA support for multi-entity enterprise rollouts.',
+          s4List: '<li>Custom Branding</li><li>Dedicated Engineer SLA</li><li>Commercial Licensing</li>',
+          ctaTitle: 'Let’s talk about your real workflows.',
+          ctaDesc: 'Scan WeChat with note "Neigong" to speak directly with our core engineers about private POCs, legacy integration, and licensing.',
+          ctaBtn: 'Talk to Us ↗',
+          footBrand: 'DSH Neigong · Enterprise Private AI Agent Foundation',
+          footHome: 'Product Home',
+          footDemo: 'Live Sandbox ↗',
+          footMarket: 'Curated Market ↗',
+          modalTitle: 'Speak Directly with Core Engineers',
+          modalH4: 'Connect on WeChat (Note: "Neigong")',
+          modalP: 'Skip sales handoffs—discuss your intranet topology, legacy systems, and pilot goals directly with the architects building DSH Neigong.',
+          modalC1: 'Private & air-gapped architecture review',
+          modalC2: 'Zero-rewrite ERP / Finance / CRM POC',
+          modalC3: 'Commercial licensing, branding & SLA',
+          modalSave: 'Save WeChat QR ↓',
+          modalDemo: 'Tour Sandbox First ↗',
+          closeLightbox: 'Close (ESC)'
+        }
+      };
+
+      /* ---- 3D DEPTH-SHADED CONSTELLATION CANVAS ---- */
+      var canvas = document.getElementById('constellation-canvas');
+      var ctx = canvas.getContext('2d');
+      var labelsZh = [
+        '传统 ERP 采购比价', '旧费控报销稽核', 'CRM 客户续约跟单', '无文档 Win32 老系统',
+        '物理断网政企内网', '国密 SM3 网关托管', 'Gitea 研发值班排障', 'NocoDB 业务台账',
+        '飞书 / 钉钉 / 企业微信', 'PostgreSQL 只增审计', '视频 / MCN 审片风控', '私有模型算力控费',
+        'body_lock 部门隔离', '写前人工二次确认', 'DMZ 离线 .tar 摆渡', '单文件 Go 管控台'
+      ];
+      var labelsEn = [
+        'Legacy ERP Sourcing', 'Expense Invoice Audit', 'CRM Renewal Prep', 'Undocumented Win32',
+        'Air-Gapped Intranet', 'SM3 Secret Vault', 'Gitea R&D On-Call', 'NocoDB Live Tables',
+        'Feishu / DingTalk / WeCom', 'Append-Only Audit', 'Video / MCN Review', 'Model Spend Caps',
+        'body_lock Isolation', 'Human Write Confirm', 'Offline .tar Ferry', 'Single Go Binary'
+      ];
+
+      var nodes = [];
+      var goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (var i = 0; i < labelsZh.length; i++) {
+        var y = 1 - (i / (labelsZh.length - 1)) * 2;
+        var r = Math.sqrt(Math.max(0, 1 - y * y));
+        var theta = goldenAngle * i;
+        nodes.push({ x: Math.cos(theta) * r, y: y * 0.72, z: Math.sin(theta) * r, idx: i });
+      }
+
+      var angleY = 0;
+      var paused = false;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function resizeCanvas() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawConstellation() {
+        var rect = canvas.getBoundingClientRect();
+        var w = rect.width;
+        var h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        if (!paused && !reducedMotion) angleY += 0.0022;
+        var cosA = Math.cos(angleY);
+        var sinA = Math.sin(angleY);
+        var radiusX = Math.min(w * 0.44, 520);
+        var radiusY = h * 0.42;
+        var labels = currentLang === 'en' ? labelsEn : labelsZh;
+
+        var projected = nodes.map(function (n) {
+          var rx = n.x * cosA - n.z * sinA;
+          var rz = n.x * sinA + n.z * cosA;
+          var depth = (rz + 1.45) / 2.45;
+          return {
+            sx: w * 0.5 + rx * radiusX,
+            sy: h * 0.5 + n.y * radiusY,
+            z: rz,
+            depth: depth,
+            text: labels[n.idx]
+          };
+        }).sort(function (a, b) { return a.z - b.z; });
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        projected.forEach(function (p) {
+          var dx = (p.sx - w * 0.5) / Math.min(w * 0.3, 320);
+          var dy = (p.sy - h * 0.5) / 135;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          var centerFade = Math.max(0.06, Math.min(1, (dist - 0.65) / 0.65));
+          var alpha = Math.max(0.05, Math.min(0.62, Math.pow(p.depth, 1.8) * 0.65)) * centerFade;
+          var fontSize = Math.round(12 + p.depth * 6);
+          ctx.font = '500 ' + fontSize + 'px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.fillStyle = p.depth > 0.68
+            ? 'rgba(214, 199, 170, ' + alpha.toFixed(3) + ')'
+            : 'rgba(255, 255, 255, ' + (alpha * 0.8).toFixed(3) + ')';
+          ctx.fillText(p.text, p.sx, p.sy);
+        });
+
+        requestAnimationFrame(drawConstellation);
+      }
+
+      canvas.parentElement.addEventListener('mouseenter', function () { paused = true; });
+      canvas.parentElement.addEventListener('mouseleave', function () { paused = false; });
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      requestAnimationFrame(drawConstellation);
+
+      /* ---- CONTACT MODAL ---- */
+      var contactModal = document.getElementById('contact-modal');
+      function openContact() {
+        contactModal.classList.add('is-open');
+        contactModal.setAttribute('aria-hidden', 'false');
+      }
+      function closeContact() {
+        contactModal.classList.remove('is-open');
+        contactModal.setAttribute('aria-hidden', 'true');
+      }
+      document.querySelectorAll('[data-open-contact]').forEach(function (b) {
+        b.addEventListener('click', openContact);
+      });
+      document.getElementById('contact-close').addEventListener('click', closeContact);
+      contactModal.addEventListener('click', function (e) { if (e.target === contactModal) closeContact(); });
+
+      /* ---- LIGHTBOX ---- */
+      var lightbox = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightbox-img');
+      var lbTitle = document.getElementById('lightbox-title');
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+      document.querySelectorAll('[data-zoom-img]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          lbImg.src = el.getAttribute('data-zoom-img');
+          lbTitle.textContent = el.getAttribute('data-zoom-title') || '';
+          lightbox.classList.add('is-open');
+          lightbox.setAttribute('aria-hidden', 'false');
+        });
+      });
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox || e.target === document.getElementById('lightbox-stage')) closeLightbox();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeContact();
+          closeLightbox();
+        }
+      });
+
+      /* ---- SCROLL SPY ---- */
+      var tracked = Array.prototype.slice.call(document.querySelectorAll('[data-nav]')).map(function (link) {
+        return { id: link.getAttribute('data-nav'), el: document.getElementById(link.getAttribute('data-nav')), link: link };
+      }).filter(function (s) { return s.el; });
+
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY + 220;
+        var active = '';
+        tracked.forEach(function (s) { if (y >= s.el.offsetTop) active = s.id; });
+        tracked.forEach(function (s) { s.link.classList.toggle('is-active', s.id === active); });
+      }, { passive: true });
+
+      /* ---- I18N ---- */
+      var htmlKeys = { fdeLeftTitle: true, teamP1: true, teamP2: true, s1List: true, s2List: true, s3List: true, s4List: true };
+      var langToggle = document.getElementById('lang-toggle');
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        try { localStorage.setItem('neigong_lang', lang); } catch (e) {}
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        var dict = i18n[lang];
+        document.title = dict.pageTitle;
+        langToggle.textContent = dict.langBtn;
+        document.querySelectorAll('[data-i18n]').forEach(function (node) {
+          var k = node.getAttribute('data-i18n');
+          if (!dict[k]) return;
+          if (htmlKeys[k]) node.innerHTML = dict[k];
+          else node.textContent = dict[k];
+        });
+      }
+
+      langToggle.addEventListener('click', function () {
+        applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+      });
+
+      applyLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>

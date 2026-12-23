@@ -360,7 +360,7 @@ func (s *Server) demoSiteInfo() *demoSiteInfo {
 		info.TrialCodeRequired = true
 		info.TrialBudgetYuan = 5
 		info.GroupPasscodeEnabled = len(d.GroupPasscodes) > 0
-		info.WechatTip = "飞书扫码加入开源交流群，查看群公告体验口令即可直接登录体验"
+		info.WechatTip = "微信扫码添加（备注「内功台」），获取体验口令即可自动开通独立账号登录体验"
 	}
 	if d.FeishuQRPath != "" {
 		if st, err := os.Stat(d.FeishuQRPath); err == nil && !st.IsDir() {

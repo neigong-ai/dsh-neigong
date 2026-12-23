@@ -252,11 +252,11 @@ func (s *Server) handleChatCompletions(w http.ResponseWriter, r *http.Request) {
 			msg := "本月模型费用额度已用完，请联系管理员"
 			if s.opts.DemoSite != nil && s.opts.DemoSite.TrialCodeRequired {
 				if quota.MonthlyCostLimitFen != nil && *quota.MonthlyCostLimitFen <= 0 {
-					msg = "当前账号暂不支持直接调用桌面端网关，请在桌面端使用飞书交流群体验口令登录"
+					msg = "当前账号暂不支持直接调用桌面端网关，请在桌面端使用体验口令登录（微信扫码获取）"
 				} else if quota.MonthlyCostLimitFen != nil {
-					msg = fmt.Sprintf("当前体验额度（¥%.2f）已用完，暂时没有额度了。如需继续体验完整能力，请使用官方 Docker 镜像 3 分钟私有化部署，或在飞书交流群联系我们", float64(*quota.MonthlyCostLimitFen)/100.0)
+					msg = fmt.Sprintf("当前体验额度（¥%.2f）已用完，暂时没有额度了。如需继续体验完整能力，请使用官方 Docker 镜像 3 分钟私有化部署，或添加微信联系我们", float64(*quota.MonthlyCostLimitFen)/100.0)
 				} else {
-					msg = "当前体验额度已用完，暂时没有额度了。请使用官方 Docker 镜像私有化部署，或在飞书交流群联系我们"
+					msg = "当前体验额度已用完，暂时没有额度了。请使用官方 Docker 镜像私有化部署，或添加微信联系我们"
 				}
 			} else if quota.MonthlyCostLimitFen != nil && *quota.MonthlyCostLimitFen == 0 {
 				msg = "管理员暂未给你分配模型费用额度，请联系管理员"

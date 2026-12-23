@@ -106,7 +106,7 @@ export default function Login() {
             </div>
             <div className="flex items-center gap-4 text-[13px] font-medium text-[#52525B]">
               <a
-                href="https://vibeinging.github.io/dsh-neigong/"
+                href="https://neigong-ai.github.io/dsh-neigong/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden transition hover:text-[#111113] sm:inline-flex sm:items-center sm:gap-1"
@@ -122,7 +122,7 @@ export default function Login() {
                 {isZh ? "严选市场" : "Market"} <ExternalLink size={12} />
               </a>
               <a
-                href="https://vibeinging.github.io/dsh-neigong/enterprise/"
+                href="https://neigong-ai.github.io/dsh-neigong/enterprise/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden rounded-full border border-slate-900/14 bg-white px-3 py-1 text-xs font-medium text-[#111113] transition hover:bg-[#F5F5F7] md:inline-flex md:items-center md:gap-1"
@@ -130,7 +130,7 @@ export default function Login() {
                 {isZh ? "企业定制 ↗" : "Enterprise ↗"}
               </a>
               <a
-                href="https://github.com/vibeinging/dsh-neigong"
+                href="https://github.com/neigong-ai/dsh-neigong"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 transition hover:text-[#111113]"
@@ -224,7 +224,7 @@ export default function Login() {
                         : "Download Demo Desktop App (Auto Sign-In · 6 Live Workbenches Built In)"}
                   </div>
                   <a
-                    href="https://github.com/vibeinging/dsh-neigong/releases/latest"
+                    href="https://github.com/neigong-ai/dsh-neigong/releases/latest"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[11.5px] font-medium text-[#111113] underline-offset-2 hover:underline"
@@ -234,7 +234,7 @@ export default function Login() {
                 </div>
                 <div className="grid gap-2.5 sm:grid-cols-3">
                   <a
-                    href="https://github.com/vibeinging/dsh-neigong/releases/latest/download/DSH-Neigong-Demo-mac-arm64.dmg"
+                    href="https://github.com/neigong-ai/dsh-neigong/releases/latest/download/DSH-Neigong-Demo-mac-arm64.dmg"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="demo-sys-card !py-3 !px-3.5"
@@ -246,7 +246,7 @@ export default function Login() {
                     <Download size={14} className="mt-0.5 shrink-0 text-[#111113]" />
                   </a>
                   <a
-                    href="https://github.com/vibeinging/dsh-neigong/releases/latest/download/DSH-Neigong-Demo-mac-x64.dmg"
+                    href="https://github.com/neigong-ai/dsh-neigong/releases/latest/download/DSH-Neigong-Demo-mac-x64.dmg"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="demo-sys-card !py-3 !px-3.5"
@@ -258,7 +258,7 @@ export default function Login() {
                     <Download size={14} className="mt-0.5 shrink-0 text-[#111113]" />
                   </a>
                   <a
-                    href="https://github.com/vibeinging/dsh-neigong/releases/latest/download/DSH-Neigong-Demo-win-x64-setup.exe"
+                    href="https://github.com/neigong-ai/dsh-neigong/releases/latest/download/DSH-Neigong-Demo-win-x64-setup.exe"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="demo-sys-card !py-3 !px-3.5"

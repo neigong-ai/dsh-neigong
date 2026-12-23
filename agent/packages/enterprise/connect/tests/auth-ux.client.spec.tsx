@@ -246,9 +246,9 @@ describe('DesktopEntry Demo auto-login', () => {
       />,
     )
 
-    const input = await page.findByPlaceholderText('输入飞书群公告体验口令或专属体验码')
-    const qr = await page.findByAltText('飞书扫码加入开源交流群获取体验口令')
-    expect(qr.getAttribute('src')).toBe('https://demo.example/demo/feishu-qr.png')
+    const input = await page.findByPlaceholderText('输入微信获取的体验口令或专属体验码')
+    const qr = await page.findByAltText('微信扫码获取体验口令')
+    expect(qr.getAttribute('src')).toBe('https://demo.example/demo/wechat-qr.png')
     expect(authenticate).not.toHaveBeenCalled()
 
     fireEvent.change(input, { target: { value: 'neigong2026' } })

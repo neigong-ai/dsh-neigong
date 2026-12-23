@@ -158,7 +158,7 @@ func (s *Server) resolveGroupPasscodeCode(r *http.Request, normalizedPasscode, r
 		return nil, 0, "", err
 	}
 	if count24h >= dailyCap {
-		return nil, http.StatusTooManyRequests, "今日自动体验名额已满，请在飞书群或微信联系我们获取专属体验码", nil
+		return nil, http.StatusTooManyRequests, "今日自动体验名额已满，请添加微信联系我们获取专属体验码", nil
 	}
 
 	ipCap := s.opts.DemoSite.GroupIPDailyCap
@@ -166,7 +166,7 @@ func (s *Server) resolveGroupPasscodeCode(r *http.Request, normalizedPasscode, r
 		ipCap = defaultGroupIPDailyCap
 	}
 	if !s.allowGroupTrialIP(ip, ipCap, now) {
-		return nil, http.StatusTooManyRequests, "当前网络今日已达到体验账号开通上限，请复用已有账号或在飞书群联系我们", nil
+		return nil, http.StatusTooManyRequests, "当前网络今日已达到体验账号开通上限，请复用已有账号或添加微信联系我们", nil
 	}
 
 	exp := now.AddDate(0, 0, 30)
@@ -204,7 +204,7 @@ func (s *Server) handleTrialLogin(w http.ResponseWriter, r *http.Request) {
 	}
 	if utf8.RuneCountInString(code) < 2 || len(code) > 64 {
 		s.limiter.failLogin(ip, "trial:"+code)
-		writeErr(w, http.StatusUnauthorized, "请输入有效的体验口令或专属体验码（飞书扫码进群公告获取）")
+		writeErr(w, http.StatusUnauthorized, "请输入有效的体验口令或专属体验码（微信扫码获取）")
 		return
 	}
 	via := "trial_code"
@@ -225,7 +225,7 @@ func (s *Server) handleTrialLogin(w http.ResponseWriter, r *http.Request) {
 			via = "group_passcode"
 		} else {
 			s.limiter.failLogin(ip, "trial:"+code)
-			writeErr(w, http.StatusUnauthorized, "体验口令或体验码不存在，请核对飞书群公告中的最新体验口令")
+			writeErr(w, http.StatusUnauthorized, "体验口令或体验码不存在，请核对微信获取的最新体验口令")
 			return
 		}
 	} else if err != nil {
@@ -233,11 +233,11 @@ func (s *Server) handleTrialLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if tc.Revoked {
-		writeErr(w, http.StatusForbidden, "该体验账号已停用，请在飞书群联系我们")
+		writeErr(w, http.StatusForbidden, "该体验账号已停用，请添加微信联系我们")
 		return
 	}
 	if tc.ExpiresAt != nil && tc.ExpiresAt.Before(time.Now()) {
-		writeErr(w, http.StatusForbidden, "该体验口令已过期，请查看飞书群公告获取最新口令")
+		writeErr(w, http.StatusForbidden, "该体验口令已过期，请添加微信获取最新口令")
 		return
 	}
 
@@ -249,7 +249,7 @@ func (s *Server) handleTrialLogin(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if u.Disabled {
-			writeErr(w, http.StatusForbidden, "该体验账号已停用，请在飞书群联系我们")
+			writeErr(w, http.StatusForbidden, "该体验账号已停用，请添加微信联系我们")
 			return
 		}
 	} else {

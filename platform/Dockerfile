@@ -26,8 +26,8 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
 FROM alpine:3.22
 LABEL org.opencontainers.image.title="DSH Neigong (内功台)" \
       org.opencontainers.image.description="Enterprise private AI agent control plane — connect every legacy system" \
-      org.opencontainers.image.source="https://github.com/vibeinging/dsh-neigong" \
-      org.opencontainers.image.url="https://vibeinging.github.io/dsh-neigong/" \
+      org.opencontainers.image.source="https://github.com/neigong-ai/dsh-neigong" \
+      org.opencontainers.image.url="https://neigong-ai.github.io/dsh-neigong/" \
       org.opencontainers.image.licenses="LicenseRef-DSH-Neigong-Open-Source-License"
 RUN apk add --no-cache ca-certificates tzdata \
  && adduser -D -H -u 10001 dsh-neigong \
